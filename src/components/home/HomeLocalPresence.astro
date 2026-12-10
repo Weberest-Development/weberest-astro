@@ -6,14 +6,19 @@ import { localPresence } from '@config/local-presence';
 
 interface Props {
   showMap?: boolean;
+  alt?: boolean;
 }
 
-const { showMap = true } = Astro.props;
+const { showMap = true, alt = true } = Astro.props;
 const { name, category, rating, reviewCount, reviewsUrl, directionsUrl, phone, phoneTel, addressFull, featuredReviews, map } =
   localPresence;
 ---
 
-<section class="home-local section section--alt" id="local-presence" aria-labelledby="home-local-title">
+<section
+  class:list={['home-local section', alt && 'section--alt']}
+  id="local-presence"
+  aria-labelledby="home-local-title"
+>
   <div class="home-local__inner">
     <div class:list={['home-local__header', !showMap && 'home-local__header--no-map']}>
       <div class="home-local__intro" data-reveal="left">

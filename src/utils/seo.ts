@@ -203,6 +203,35 @@ export function buildLocalBusinessSchema(input: {
   };
 }
 
+export function buildVideoObjectSchema(input: {
+  name: string;
+  description: string;
+  contentUrl: string;
+  thumbnailUrl: string;
+  uploadDate: string;
+  duration?: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: input.name,
+    description: input.description,
+    contentUrl: absoluteUrl(input.contentUrl),
+    thumbnailUrl: absoluteUrl(input.thumbnailUrl),
+    uploadDate: input.uploadDate,
+    duration: input.duration,
+    inLanguage: siteConfig.language,
+    publisher: {
+      '@type': 'Organization',
+      name: siteConfig.name,
+      logo: {
+        '@type': 'ImageObject',
+        url: absoluteUrl('/images/logo.png'),
+      },
+    },
+  };
+}
+
 export function mergeJsonLd(
   ...schemas: Array<Record<string, unknown> | Record<string, unknown>[] | undefined>
 ): Record<string, unknown>[] {

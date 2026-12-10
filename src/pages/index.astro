@@ -5,14 +5,15 @@ import StatsStrip from '@components/sections/StatsStrip.astro';
 import HomeLocalPresence from '@components/home/HomeLocalPresence.astro';
 import HomeServicesNew from '@components/home/HomeServicesNew.astro';
 import HomeServicesGrid from '@components/home/HomeServicesGrid.astro';
+import HomeDigitalTips from '@components/home/HomeDigitalTips.astro';
 import HomeVideos from '@components/home/HomeVideos.astro';
 import CtaBanner from '@components/sections/CtaBanner.astro';
 import { getCollection } from 'astro:content';
-import { buildWebPageSchema, buildLocalBusinessSchema, mergeJsonLd } from '@utils/seo';
+import { buildWebPageSchema, buildLocalBusinessSchema, buildVideoObjectSchema, mergeJsonLd } from '@utils/seo';
 import { localPresence } from '@config/local-presence';
 import { getPortfolioCategoryLabel } from '@config/portfolio-categories';
 import { getHomePortfolioItems } from '@utils/portfolio-sort';
-import { homeFeaturedPortfolioSlugs, homeExcludedPortfolioSlugs } from '@config/home-page';
+import { homeFeaturedPortfolioSlugs, homeExcludedPortfolioSlugs, homeDigitalTips } from '@config/home-page';
 
 const pages = await getCollection('pages');
 const home = pages.find((page) => page.id === 'home') ?? pages.find((page) => page.data.wpSlug === 'home');
@@ -45,6 +46,16 @@ const description =
       telephone: localPresence.phoneTel,
       reviews: localPresence.featuredReviews,
     }),
+    homeDigitalTips.episodes.map((episode) =>
+      buildVideoObjectSchema({
+        name: `${episode.episode}: ${episode.title}`,
+        description: episode.summary,
+        contentUrl: episode.videoSrc,
+        thumbnailUrl: episode.posterSrc,
+        uploadDate: episode.uploadDate,
+        duration: episode.durationIso,
+      }),
+    ),
   )}
   showFloatingQuote={false}
 >
@@ -59,7 +70,7 @@ const description =
 
     <HomeServicesNew />
     <HomeServicesGrid />
-    <HomeVideos />
+    <HomeDigitalTips />
 
     <section class="section home-page__portfolio" id="portfolio">
     <div class="container">
@@ -104,7 +115,9 @@ const description =
     </div>
   </section>
 
-  <HomeLocalPresence />
+  <HomeVideos />
+
+  <HomeLocalPresence alt={false} />
 
   <CtaBanner class="home-page__cta" />
   </div>

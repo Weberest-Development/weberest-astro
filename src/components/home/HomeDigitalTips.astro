@@ -1,0 +1,133 @@
+---
+import { homeDigitalTips } from '@config/home-page';
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const isSplitLayout = homeDigitalTips.episodes.length <= 2;
+const topics = [...new Set(homeDigitalTips.episodes.map((episode) => episode.topic))];
+---
+
+<section
+  class:list={['home-digital-tips section section--alt', isSplitLayout && 'home-digital-tips--split']}
+  id="digital-tips"
+  aria-labelledby="home-digital-tips-title"
+>
+  <div class="home-digital-tips__inner">
+    <div class="home-digital-tips__intro" data-reveal="left">
+      <div class="home-digital-tips__eyebrow-row">
+        <span class="section-eyebrow">{homeDigitalTips.eyebrow}</span>
+        <span class="home-digital-tips__badge">{homeDigitalTips.badge}</span>
+      </div>
+      <h2 class="section-title" id="home-digital-tips-title">{homeDigitalTips.title}</h2>
+      <p class="section-lead">{homeDigitalTips.lead}</p>
+
+      <ul class="home-digital-tips__topics" aria-label="Теми в рубриката">
+        {topics.map((topic) => <li class="home-digital-tips__topic-pill">{topic}</li>)}
+      </ul>
+
+      <div class="home-digital-tips__actions">
+        <a href={`/bg${homeDigitalTips.ctaHref}`} class="btn btn--secondary">
+          {homeDigitalTips.ctaLabel}
+        </a>
+      </div>
+    </div>
+
+    <div class="home-digital-tips__grid" role="list">
+      {
+        homeDigitalTips.episodes.map((item, index) => {
+          const videoUrl = `${baseUrl}${item.videoSrc}`;
+          const posterUrl = `${baseUrl}${item.posterSrc}`;
+
+          return (
+            <article
+              class="digital-tip-card"
+              role="listitem"
+              data-tip-card
+              data-reveal="scale"
+              data-reveal-delay={String((index % 3) + 1)}
+            >
+              <div class="digital-tip-card__stage">
+                <video
+                  class="digital-tip-card__video"
+                  poster={posterUrl}
+                  preload="none"
+                  playsinline
+                  data-tip-video
+                >
+                  <source src={videoUrl} type="video/mp4" />
+                  Вашият браузър не поддържа възпроизвеждане на видео.
+                </video>
+
+                <button
+                  type="button"
+                  class="digital-tip-card__trigger"
+                  data-tip-play
+                  aria-label={`Пусни ${item.episode}: ${item.title}`}
+                >
+                  <span class="digital-tip-card__badges">
+                    <span class="digital-tip-card__episode">{item.episode}</span>
+                    <span class="digital-tip-card__duration">{item.duration}</span>
+                  </span>
+
+                  <span class="digital-tip-card__play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                      <path fill="currentColor" d="M8 5.14v13.72a1 1 0 001.53.85l10.8-6.86a1 1 0 000-1.7L9.53 4.29A1 1 0 008 5.14z" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+
+              <div class="digital-tip-card__body">
+                <span class="digital-tip-card__topic">{item.topic}</span>
+                <h3 class="digital-tip-card__title">{item.title}</h3>
+                <p class="digital-tip-card__summary">{item.summary}</p>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const tipCards = Array.from(document.querySelectorAll<HTMLElement>('[data-tip-card]'));
+
+  function pauseOtherVideos(activeVideo: HTMLVideoElement) {
+    for (const card of tipCards) {
+      const video = card.querySelector<HTMLVideoElement>('[data-tip-video]');
+      if (video && video !== activeVideo && !video.paused) {
+        video.pause();
+      }
+    }
+  }
+
+  for (const card of tipCards) {
+    const video = card.querySelector<HTMLVideoElement>('[data-tip-video]');
+    const trigger = card.querySelector<HTMLButtonElement>('[data-tip-play]');
+    if (!video || !trigger) continue;
+
+    trigger.addEventListener('click', () => {
+      pauseOtherVideos(video);
+      video.controls = true;
+      card.classList.add('is-playing');
+      video.play().catch(() => {
+        /* playback requires user gesture or failed to load */
+      });
+    });
+
+    video.addEventListener('play', () => {
+      pauseOtherVideos(video);
+      video.controls = true;
+      card.classList.add('is-playing');
+    });
+
+    video.addEventListener('ended', () => {
+      card.classList.remove('is-playing');
+      video.controls = false;
+      video.load();
+    });
+  }
+</script>

@@ -53,8 +53,56 @@ export const homeServicesMain = {
 export const homeFeaturedPortfolioSlugs = ['realistimo-com'] as const;
 export const homeExcludedPortfolioSlugs = ['trfish'] as const;
 
+export interface DigitalTipEpisode {
+  id: string;
+  episode: string;
+  topic: string;
+  title: string;
+  summary: string;
+  duration: string;
+  durationIso: string;
+  videoSrc: string;
+  posterSrc: string;
+  uploadDate: string;
+}
+
+export const homeDigitalTips = {
+  eyebrow: '03 · Дигитални съвети',
+  badge: 'Кратки видео епизоди',
+  title: 'Дигитални съвети от Weberest',
+  lead: 'Практични кратки видеа за уеб сайтове, AI видимост и онлайн клиенти — конкретни насоки от опита ни, които можете да приложите веднага.',
+  ctaHref: '/it-konsultacia/#contact-form',
+  ctaLabel: 'Безплатна консултация',
+  episodes: [
+    {
+      id: 'ep01-site-clients',
+      episode: 'Епизод 01',
+      topic: 'Уеб сайтове',
+      title: 'Защо сайтът ви не носи достатъчно запитвания?',
+      summary: 'Как скоростта, структурата и AI видимостта превръщат сайта от онлайн визитка в канал за реални клиенти.',
+      duration: '0:45',
+      durationIso: 'PT45S',
+      videoSrc: 'videos/digital-tips/weberest-ep01-site-clients-9x16.mp4',
+      posterSrc: 'images/video-posters/digital-tips-ep01.jpg',
+      uploadDate: '2026-12-10',
+    },
+    {
+      id: 'ep02-chatgpt-business',
+      episode: 'Епизод 02',
+      topic: 'AI & ChatGPT',
+      title: 'Може ли ChatGPT да препоръча вашия бизнес?',
+      summary: '3 ключови фактора — техническа достъпност, актуално съдържание и онлайн репутация, за да ви препоръчва AI.',
+      duration: '1:00',
+      durationIso: 'PT1M0S',
+      videoSrc: 'videos/digital-tips/weberest-ep02-chatgpt-business-9x16.mp4',
+      posterSrc: 'images/video-posters/digital-tips-ep02.jpg',
+      uploadDate: '2026-12-10',
+    },
+  ] satisfies DigitalTipEpisode[],
+};
+
 export const homeVideos = {
-  eyebrow: '03 · Медии',
+  eyebrow: '05 · Медии',
   title: 'Weberest в медиите',
   lead: 'Нашият екип често е канен в местни и регионални медии за теми свързани с дигитален маркетинг, технологии и онлайн бизнес.',
   featuredVideo: {
