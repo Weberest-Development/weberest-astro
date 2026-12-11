@@ -19,6 +19,9 @@ videoPoster: "/bg/images/video-posters/digital-tips-ep02.jpg"
 videoDuration: "1:00"
 videoDurationIso: "PT1M0S"
 episode: "Епизод 02"
+thumbTitle:
+  accent: "ChatGPT"
+  text: "препоръчва ли ви?"
 videoHighlights:
   - "01 · Техническа достъпност — сайтът ви трябва да е четим за търсачки и AI системи"
   - "02 · Ясно и актуално съдържание — конкретна информация за продуктите и услугите ви"

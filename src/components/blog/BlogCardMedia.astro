@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { featuredImage, featuredImageAlt, title, videoPoster, videoSrc, youtubeId, thumbTitle } = post.data;
+const hasVideo = Boolean(videoSrc || youtubeId);
+const alt = featuredImageAlt ?? title;
+/** Видео постове с кратък надпис: голям текст вляво, вертикалният кадър вдясно */
+const headline = thumbTitle && videoPoster ? thumbTitle : null;
+---
+
+{
+  headline ? (
+    <div class="blog-card__media blog-card__media--headline">
+      <img class="blog-card__media-bg" src={videoPoster} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      <span class="blog-card__headline" aria-hidden="true">
+        <span class="blog-card__headline-accent">{headline.accent}</span>
+        {headline.text && <span class="blog-card__headline-text">{headline.text}</span>}
+      </span>
+      <img class="blog-card__media-frame" src={videoPoster} alt={alt} loading="lazy" decoding="async" />
+      <span class="blog-card__badge" aria-label="Статия с видео">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M8 5.14v13.72a1 1 0 001.53.85l10.8-6.86a1 1 0 000-1.7L9.53 4.29A1 1 0 008 5.14z" />
+        </svg>
+        Видео
+      </span>
+    </div>
+  ) : featuredImage ? (
+    <div class="blog-card__media">
+      <img src={featuredImage} alt={alt} loading="lazy" />
+      {hasVideo && (
+        <span class="blog-card__badge" aria-label="Статия с видео">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M8 5.14v13.72a1 1 0 001.53.85l10.8-6.86a1 1 0 000-1.7L9.53 4.29A1 1 0 008 5.14z" />
+          </svg>
+          Видео
+        </span>
+      )}
+    </div>
+  ) : null
+}

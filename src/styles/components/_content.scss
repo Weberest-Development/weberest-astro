@@ -155,6 +155,78 @@
   }
 }
 
+// Видео тъмбнейл с голям надпис: текст вляво, вертикален кадър вдясно
+.blog-card__media--headline {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  gap: 4cqi;
+  padding: 0 5cqi 0 6cqi;
+  background: #1a0b3d;
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(26, 6, 72, 0.92) 0%, rgba(48, 2, 144, 0.72) 55%, rgba(26, 6, 72, 0.55) 100%);
+  }
+
+  .blog-card__media-bg {
+    position: absolute;
+    inset: -12%;
+    z-index: -2;
+    width: 124%;
+    height: 124%;
+    object-fit: cover;
+    filter: blur(18px) saturate(1.15);
+  }
+
+  .blog-card__media-frame {
+    flex: 0 0 auto;
+    width: auto;
+    height: 88%;
+    aspect-ratio: 9 / 16;
+    margin-left: auto;
+    border-radius: 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 12px 32px rgba(10, 0, 40, 0.45);
+    transition: transform $transition-base;
+  }
+
+  .blog-card__badge {
+    top: 0.75rem;
+    left: 0.75rem;
+  }
+}
+
+.blog-card:hover .blog-card__media-frame {
+  transform: scale(1.03);
+}
+
+.blog-card__headline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+  min-width: 0;
+  padding-top: 1.75rem; // място за бейджа „Видео“
+  color: #ffffff;
+  font-family: $font-display;
+  font-size: clamp(1.6rem, 9cqi, 3.4rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-shadow: 0 3px 18px rgba(10, 0, 40, 0.45);
+}
+
+.blog-card__headline-accent {
+  color: #ffd84d;
+}
+
 .blog-card__badge {
   position: absolute;
   top: 0.75rem;

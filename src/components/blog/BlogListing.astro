@@ -5,6 +5,7 @@ import {
   getBlogCategoryByLabel,
   type BlogCategoryConfig,
 } from '@config/blog-categories';
+import BlogCardMedia from './BlogCardMedia.astro';
 
 interface Props {
   posts: CollectionEntry<'blog'>[];
@@ -47,27 +48,10 @@ function countForCategory(slug: string): number {
   {
     posts.map((post) => {
       const cat = getBlogCategoryByLabel(post.data.category);
-      const hasVideo = Boolean(post.data.videoSrc || post.data.youtubeId);
 
       return (
         <a href={`/bg/${post.data.wpSlug ?? post.id}/`} class="blog-card">
-          {post.data.featuredImage ? (
-            <div class="blog-card__media">
-              <img
-                src={post.data.featuredImage}
-                alt={post.data.featuredImageAlt ?? post.data.title}
-                loading="lazy"
-              />
-              {hasVideo && (
-                <span class="blog-card__badge" aria-label="Статия с видео">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path fill="currentColor" d="M8 5.14v13.72a1 1 0 001.53.85l10.8-6.86a1 1 0 000-1.7L9.53 4.29A1 1 0 008 5.14z" />
-                  </svg>
-                  {post.data.episode ? `${post.data.episode} · Видео` : 'Видео'}
-                </span>
-              )}
-            </div>
-          ) : null}
+          <BlogCardMedia post={post} />
           <div class="blog-card__body">
             <div class="blog-card__meta-row">
               {cat && <span class="blog-card__category">{cat.label}</span>}

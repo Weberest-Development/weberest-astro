@@ -40,6 +40,13 @@ const blog = defineCollection({
     videoDuration: z.string().optional(),
     videoDurationIso: z.string().optional(),
     episode: z.string().optional(),
+    /** Кратък надпис (2–3 думи) върху тъмбнейла в картите на блога; accent се оцветява */
+    thumbTitle: z
+      .object({
+        accent: z.string(),
+        text: z.string().optional(),
+      })
+      .optional(),
     videoHighlights: z.array(z.string()).optional(),
     faq: z
       .array(

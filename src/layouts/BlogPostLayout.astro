@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import InnerPageHeader from '@components/ui/InnerPageHeader.astro';
 import YouTubeEmbed from '@components/media/YouTubeEmbed.astro';
+import BlogCardMedia from '@components/blog/BlogCardMedia.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { getBlogCategoryByLabel } from '@config/blog-categories';
 import { buildBreadcrumbs } from '@utils/breadcrumbs';
@@ -250,15 +251,7 @@ const jsonLd = mergeJsonLd(
           <div class="blog-grid">
             {relatedPosts.map((post) => (
               <a href={`/bg/${post.data.wpSlug ?? post.id}/`} class="blog-card">
-                {post.data.featuredImage ? (
-                  <div class="blog-card__media">
-                    <img
-                      src={post.data.featuredImage}
-                      alt={post.data.featuredImageAlt ?? post.data.title}
-                      loading="lazy"
-                    />
-                  </div>
-                ) : null}
+                <BlogCardMedia post={post} />
                 <div class="blog-card__body">
                   <div class="blog-card__meta-row">
                     <span class="blog-card__category">{categoryConfig.label}</span>

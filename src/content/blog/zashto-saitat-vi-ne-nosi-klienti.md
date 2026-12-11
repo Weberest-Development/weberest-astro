@@ -19,6 +19,9 @@ videoPoster: "/bg/images/video-posters/digital-tips-ep01.jpg"
 videoDuration: "0:45"
 videoDurationIso: "PT45S"
 episode: "Епизод 01"
+thumbTitle:
+  accent: "Сайт"
+  text: "без клиенти?"
 videoHighlights:
   - "Защо бавната скорост и остарелият дизайн директно отказват потенциалните клиенти"
   - "Защо днес видимостта не е само в Google, а и в системите с изкуствен интелект"

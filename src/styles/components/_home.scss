@@ -403,12 +403,11 @@
   right: 0.75rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 0.5rem;
   pointer-events: none;
 }
 
-.digital-tip-card__episode,
 .digital-tip-card__duration {
   display: inline-flex;
   align-items: center;
@@ -419,12 +418,6 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   backdrop-filter: blur(10px);
-}
-
-.digital-tip-card__episode {
-  background: rgba(48, 2, 144, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #ffffff;
 }
 
 .digital-tip-card__duration {
