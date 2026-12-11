@@ -2,9 +2,15 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import InnerPageHeader from '@components/ui/InnerPageHeader.astro';
 import YouTubeEmbed from '@components/media/YouTubeEmbed.astro';
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { getBlogCategoryByLabel } from '@config/blog-categories';
 import { buildBreadcrumbs } from '@utils/breadcrumbs';
-import { buildBlogPostingSchema, mergeJsonLd } from '@utils/seo';
+import {
+  buildBlogPostingSchema,
+  buildFaqSchema,
+  buildVideoObjectSchema,
+  mergeJsonLd,
+} from '@utils/seo';
 import { extractYouTubeId, youtubeThumbnail } from '@utils/youtube';
 
 interface Props {
@@ -13,21 +19,81 @@ interface Props {
 }
 
 const { entry, slug } = Astro.props;
-const { title, description, pubDate, updatedDate, author, featuredImage, youtubeId, category } = entry.data;
+const {
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  author,
+  featuredImage,
+  featuredImageAlt,
+  youtubeId,
+  category,
+  keywords,
+  videoSrc,
+  videoPoster,
+  videoDuration,
+  videoDurationIso,
+  episode,
+  videoHighlights,
+  faq,
+} = entry.data;
+
 const body = 'body' in entry ? String(entry.body ?? '') : '';
 const resolvedYoutubeId = youtubeId ?? extractYouTubeId(body);
 const ogImage = featuredImage ?? (resolvedYoutubeId ? youtubeThumbnail(resolvedYoutubeId) : undefined);
 
+const categoryConfig = getBlogCategoryByLabel(category);
 const formattedDate = pubDate.toLocaleDateString('bg-BG', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
 });
+
 const breadcrumbs = buildBreadcrumbs(
   { name: 'Блог', url: '/blog/' },
+  ...(categoryConfig
+    ? [{ name: categoryConfig.label, url: `/blog/category/${categoryConfig.slug}/` }]
+    : []),
   { name: title, url: `/${slug}/` },
 );
-const metaLine = [formattedDate, category, author].filter(Boolean).join(' · ');
+
+const allBlogPosts = await getCollection('blog');
+const relatedPosts = categoryConfig
+  ? allBlogPosts
+      .filter(
+        (post) =>
+          post.id !== entry.id &&
+          getBlogCategoryByLabel(post.data.category)?.slug === categoryConfig.slug,
+      )
+      .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+      .slice(0, 2)
+  : [];
+
+const jsonLd = mergeJsonLd(
+  buildBlogPostingSchema({
+    title,
+    description: description ?? '',
+    url: `https://www.weberest.com/bg/${slug}/`,
+    datePublished: pubDate.toISOString(),
+    dateModified: (updatedDate ?? pubDate).toISOString(),
+    author,
+    image: ogImage,
+    articleSection: categoryConfig?.label ?? category,
+    keywords,
+  }),
+  videoSrc
+    ? buildVideoObjectSchema({
+        name: episode ? `${episode}: ${title}` : title,
+        description: description ?? title,
+        contentUrl: videoSrc,
+        thumbnailUrl: videoPoster ?? featuredImage ?? '/bg/images/og-default.jpg',
+        uploadDate: pubDate.toISOString().slice(0, 10),
+        duration: videoDurationIso,
+      })
+    : undefined,
+  faq?.length ? buildFaqSchema(faq) : undefined,
+);
 ---
 
 <BaseLayout
@@ -36,48 +102,181 @@ const metaLine = [formattedDate, category, author].filter(Boolean).join(' · ');
   canonical={`/${slug}/`}
   ogType="article"
   ogImage={ogImage}
+  ogImageAlt={featuredImageAlt ?? title}
   article={{
     publishedTime: pubDate.toISOString(),
     modifiedTime: (updatedDate ?? pubDate).toISOString(),
     author,
   }}
-  jsonLd={mergeJsonLd(
-    buildBlogPostingSchema({
-      title,
-      description: description ?? '',
-      url: `https://www.weberest.com/bg/${slug}/`,
-      datePublished: pubDate.toISOString(),
-      dateModified: (updatedDate ?? pubDate).toISOString(),
-      author,
-      image: ogImage,
-    }),
-  )}
+  jsonLd={jsonLd}
   breadcrumbs={breadcrumbs}
 >
   <article class="content-page content-page--wide blog-post">
     <InnerPageHeader title={title} description={description} breadcrumbs={breadcrumbs} fullWidth>
-      <p class="blog-card__meta">{metaLine}</p>
+      <p class="blog-card__meta blog-post__meta-line">
+        <span>{formattedDate}</span>
+        {
+          categoryConfig ? (
+            <>
+              <span aria-hidden="true">·</span>
+              <a href={`/bg/blog/category/${categoryConfig.slug}/`} class="blog-post__category-link">
+                {categoryConfig.label}
+              </a>
+            </>
+          ) : category ? (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{category}</span>
+            </>
+          ) : null
+        }
+        <span aria-hidden="true">·</span>
+        <span>{author}</span>
+      </p>
     </InnerPageHeader>
 
     {
-      resolvedYoutubeId ? (
+      videoSrc ? (
+        <section class="blog-post__reel" aria-label="Видео към статията" data-reveal="scale">
+          <div class="blog-post__reel-player" data-blog-reel>
+            <div class="blog-post__reel-stage">
+              <video
+                class="blog-post__reel-video"
+                poster={videoPoster ?? featuredImage}
+                preload="none"
+                playsinline
+                data-blog-reel-video
+              >
+                <source src={videoSrc} type="video/mp4" />
+                Вашият браузър не поддържа възпроизвеждане на видео.
+              </video>
+
+              <button
+                type="button"
+                class="blog-post__reel-trigger"
+                data-blog-reel-play
+                aria-label={`Пусни видео: ${title}`}
+              >
+                <span class="blog-post__reel-badges">
+                  {episode && <span class="blog-post__reel-episode">{episode}</span>}
+                  {videoDuration && <span class="blog-post__reel-duration">{videoDuration}</span>}
+                </span>
+
+                <span class="blog-post__reel-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path
+                      fill="currentColor"
+                      d="M8 5.14v13.72a1 1 0 001.53.85l10.8-6.86a1 1 0 000-1.7L9.53 4.29A1 1 0 008 5.14z"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="blog-post__reel-summary">
+            <span class="section-eyebrow">
+              {categoryConfig ? `${categoryConfig.label}${episode ? ` · ${episode}` : ''}` : 'Видео'}
+            </span>
+            <h2 class="blog-post__reel-heading">Гледайте краткото видео ({videoDuration ?? 'видео'})</h2>
+            <p class="blog-post__reel-text">
+              В този кратък епизод обобщаваме най-важното по темата. По-долу в статията ще намерите пълно практическо
+              ръководство, конкретни примери и чеклист за действие.
+            </p>
+            {
+              videoHighlights?.length ? (
+                <ul class="blog-post__reel-list">
+                  {videoHighlights.map((point) => <li>{point}</li>)}
+                </ul>
+              ) : null
+            }
+            <div class="blog-post__reel-actions">
+              <a href="#article-content" class="btn btn--secondary">
+                Към пълната статия ↓
+              </a>
+              {
+                categoryConfig && (
+                  <a href={`/bg/blog/category/${categoryConfig.slug}/`} class="blog-post__reel-cat-link">
+                    Всички в „{categoryConfig.label}“ →
+                  </a>
+                )
+              }
+            </div>
+          </div>
+        </section>
+      ) : resolvedYoutubeId ? (
         <div class="blog-post__video" data-reveal="scale">
           <YouTubeEmbed videoId={resolvedYoutubeId} title={title} />
         </div>
       ) : featuredImage ? (
         <figure class="blog-post__featured" data-reveal="scale">
-          <img src={featuredImage} alt={entry.data.featuredImageAlt ?? title} loading="eager" decoding="async" />
+          <img src={featuredImage} alt={featuredImageAlt ?? title} loading="eager" decoding="async" />
         </figure>
       ) : null
     }
 
-    <div class="prose prose--article blog-post__prose">
+    <div class="prose prose--article blog-post__prose" id="article-content">
       <slot />
     </div>
 
+    {
+      faq?.length ? (
+        <section class="blog-post__faq" aria-labelledby="blog-faq-title" data-reveal="left">
+          <span class="section-eyebrow">Често задавани въпроси</span>
+          <h2 class="blog-post__faq-title" id="blog-faq-title">Бързи отговори по темата</h2>
+          <div class="blog-post__faq-list">
+            {faq.map((item) => (
+              <details class="blog-post__faq-item">
+                <summary class="blog-post__faq-question">{item.question}</summary>
+                <p class="blog-post__faq-answer">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      ) : null
+    }
+
+    {
+      relatedPosts.length > 0 && categoryConfig ? (
+        <section class="blog-post__related" aria-labelledby="blog-related-title">
+          <div class="blog-post__related-head">
+            <h2 class="blog-post__related-title" id="blog-related-title">
+              Още от „{categoryConfig.label}“
+            </h2>
+            <a href={`/bg/blog/category/${categoryConfig.slug}/`} class="blog-post__related-all">
+              Вижте всички →
+            </a>
+          </div>
+          <div class="blog-grid">
+            {relatedPosts.map((post) => (
+              <a href={`/bg/${post.data.wpSlug ?? post.id}/`} class="blog-card">
+                {post.data.featuredImage ? (
+                  <div class="blog-card__media">
+                    <img
+                      src={post.data.featuredImage}
+                      alt={post.data.featuredImageAlt ?? post.data.title}
+                      loading="lazy"
+                    />
+                  </div>
+                ) : null}
+                <div class="blog-card__body">
+                  <div class="blog-card__meta-row">
+                    <span class="blog-card__category">{categoryConfig.label}</span>
+                    <p class="blog-card__meta">{post.data.pubDate.toLocaleDateString('bg-BG')}</p>
+                  </div>
+                  <h3 class="blog-card__title">{post.data.title}</h3>
+                  <p>{post.data.description}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      ) : null
+    }
+
     <aside class="blog-post__cta" data-reveal="left">
       <h2>Искате помощ с вашия проект?</h2>
-      <p>Свържете се с нас за безплатна консултация — уеб дизайн, онлайн магазини, SEO и маркетинг.</p>
+      <p>Свържете се с нас за безплатна консултация — уеб дизайн, онлайн магазини, SEO и AI оптимизация.</p>
       <div class="blog-post__cta-actions">
         <a href="/bg/it-konsultacia/#contact-form" class="btn btn--primary btn--glow">Безплатна консултация</a>
         <a href="/bg/zapitanie/" class="btn btn--secondary">Безплатна оферта</a>
@@ -85,3 +284,30 @@ const metaLine = [formattedDate, category, author].filter(Boolean).join(' · ');
     </aside>
   </article>
 </BaseLayout>
+
+<script>
+  const reelWrap = document.querySelector<HTMLElement>('[data-blog-reel]');
+  const reelVideo = reelWrap?.querySelector<HTMLVideoElement>('[data-blog-reel-video]');
+  const reelTrigger = reelWrap?.querySelector<HTMLButtonElement>('[data-blog-reel-play]');
+
+  if (reelWrap && reelVideo && reelTrigger) {
+    reelTrigger.addEventListener('click', () => {
+      reelVideo.controls = true;
+      reelWrap.classList.add('is-playing');
+      reelVideo.play().catch(() => {
+        /* user gesture required */
+      });
+    });
+
+    reelVideo.addEventListener('play', () => {
+      reelVideo.controls = true;
+      reelWrap.classList.add('is-playing');
+    });
+
+    reelVideo.addEventListener('ended', () => {
+      reelWrap.classList.remove('is-playing');
+      reelVideo.controls = false;
+      reelVideo.load();
+    });
+  }
+</script>

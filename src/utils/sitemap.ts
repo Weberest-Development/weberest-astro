@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import { getAllServiceSlugs } from '@config/service-details';
+import { collectActiveBlogCategories } from '@config/blog-categories';
 
 const SITE_URL = 'https://www.weberest.com';
 const BASE_PATH = '/bg';
@@ -48,6 +49,9 @@ export async function getSitemapUrls(): Promise<string[]> {
     .map((slug) => `/${slug}/`);
 
   const blogPaths = blog.map((entry) => `/${entry.data.wpSlug ?? normalizeSlug(entry.id)}/`);
+  const blogCategoryPaths = collectActiveBlogCategories(blog.map((entry) => entry.data.category)).map(
+    (category) => `/blog/category/${category.slug}/`,
+  );
   const portfolioPaths = portfolio.map(
     (entry) => `/website-klienti/${entry.data.wpSlug ?? normalizeSlug(entry.id)}/`,
   );
@@ -56,6 +60,7 @@ export async function getSitemapUrls(): Promise<string[]> {
   return uniqueSorted([
     ...STATIC_PATHS,
     ...pagePaths,
+    ...blogCategoryPaths,
     ...blogPaths,
     ...portfolioPaths,
     ...servicePaths,

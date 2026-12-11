@@ -90,6 +90,33 @@
   }
 }
 
+.blog-filters__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  margin-left: 0.35rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.blog-filters .portfolio-filters__link[aria-current='page'] {
+  color: var(--color-text);
+  border-color: var(--color-primary);
+  background: var(--color-accent-soft);
+
+  .blog-filters__count {
+    color: var(--color-text);
+    border-color: rgba(142, 99, 171, 0.4);
+  }
+}
+
 .blog-grid {
   display: grid;
   gap: 1.5rem;
@@ -101,17 +128,22 @@
 
 .blog-card {
   @include glass-panel;
+  display: flex;
+  flex-direction: column;
   border-radius: $radius-lg;
   overflow: hidden;
   text-decoration: none;
-  transition: transform $transition-base;
+  transition: transform $transition-base, border-color $transition-fast, box-shadow $transition-base;
 
   &:hover {
     transform: translateY(-4px);
+    border-color: rgba(142, 99, 171, 0.35);
+    box-shadow: var(--shadow-glow);
   }
 }
 
 .blog-card__media {
+  position: relative;
   aspect-ratio: 16 / 9;
   background: var(--gradient-brand);
   overflow: hidden;
@@ -120,6 +152,30 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+}
+
+.blog-card__badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(48, 2, 144, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+
+  svg {
+    width: 0.85rem;
+    height: 0.85rem;
   }
 }
 
@@ -140,6 +196,31 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+}
+
+.blog-card__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+
+  .blog-card__meta {
+    margin: 0;
+  }
+}
+
+.blog-card__category {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--color-link);
+  background: var(--color-accent-soft);
+  border: 1px solid rgba(142, 99, 171, 0.28);
 }
 
 .blog-card__meta {

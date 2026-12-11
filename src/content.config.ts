@@ -31,9 +31,24 @@ const blog = defineCollection({
     updatedDate: z.coerce.date().optional(),
     author: z.string().default('Weberest'),
     category: z.string().optional(),
+    keywords: z.array(z.string()).optional(),
     featuredImage: z.string().optional(),
     featuredImageAlt: z.string().optional(),
     youtubeId: z.string().optional(),
+    videoSrc: z.string().optional(),
+    videoPoster: z.string().optional(),
+    videoDuration: z.string().optional(),
+    videoDurationIso: z.string().optional(),
+    episode: z.string().optional(),
+    videoHighlights: z.array(z.string()).optional(),
+    faq: z
+      .array(
+        z.object({
+          question: z.string(),
+          answer: z.string(),
+        }),
+      )
+      .optional(),
     wpId: z.number().optional(),
     wpSlug: z.string().optional(),
   }),

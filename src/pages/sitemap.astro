@@ -3,12 +3,14 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import InnerPageHeader from '@components/ui/InnerPageHeader.astro';
 import { getCollection } from 'astro:content';
 import { siteConfig } from '@config/site';
+import { collectActiveBlogCategories } from '@config/blog-categories';
 import { buildBreadcrumbs } from '@utils/breadcrumbs';
 import { buildWebPageSchema, mergeJsonLd } from '@utils/seo';
 
 const pages = await getCollection('pages');
 const blog = await getCollection('blog');
 const portfolio = await getCollection('portfolio');
+const blogCategories = collectActiveBlogCategories(blog.map((post) => post.data.category));
 const reservedPageSlugs = new Set(['home', 'blog', 'portfolio', 'website-klienti', 'sitemap', 'zapitanie']);
 const visiblePages = pages.filter(
   (page) => !reservedPageSlugs.has(page.id) && !reservedPageSlugs.has(page.data.wpSlug ?? page.id),
@@ -38,6 +40,9 @@ const breadcrumbs = buildBreadcrumbs({ name: pageTitle, url: '/sitemap/' });
       ])}
       {visiblePages.map((page) => (
         <li><a href={`/bg/${page.data.wpSlug ?? page.id}/`}>{page.data.title}</a></li>
+      ))}
+      {blogCategories.map((category) => (
+        <li><a href={`/bg/blog/category/${category.slug}/`}>Блог: {category.label}</a></li>
       ))}
       {blog.map((post) => (
         <li><a href={`/bg/${post.data.wpSlug ?? post.id}/`}>{post.data.title}</a></li>

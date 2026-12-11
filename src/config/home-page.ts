@@ -64,6 +64,7 @@ export interface DigitalTipEpisode {
   videoSrc: string;
   posterSrc: string;
   uploadDate: string;
+  articleHref?: string;
 }
 
 export const homeDigitalTips = {
@@ -73,6 +74,8 @@ export const homeDigitalTips = {
   lead: 'Практични кратки видеа за уеб сайтове, AI видимост и онлайн клиенти — конкретни насоки от опита ни, които можете да приложите веднага.',
   ctaHref: '/it-konsultacia/#contact-form',
   ctaLabel: 'Безплатна консултация',
+  blogCategoryHref: '/blog/category/digitalni-saveti/',
+  blogCategoryLabel: 'Всички статии „Дигитални съвети“',
   episodes: [
     {
       id: 'ep01-site-clients',
@@ -85,6 +88,7 @@ export const homeDigitalTips = {
       videoSrc: 'videos/digital-tips/weberest-ep01-site-clients-9x16.mp4',
       posterSrc: 'images/video-posters/digital-tips-ep01.jpg',
       uploadDate: '2026-12-10',
+      articleHref: '/zashto-saitat-vi-ne-nosi-klienti/',
     },
     {
       id: 'ep02-chatgpt-business',
@@ -96,7 +100,8 @@ export const homeDigitalTips = {
       durationIso: 'PT1M0S',
       videoSrc: 'videos/digital-tips/weberest-ep02-chatgpt-business-9x16.mp4',
       posterSrc: 'images/video-posters/digital-tips-ep02.jpg',
-      uploadDate: '2026-12-10',
+      uploadDate: '2026-12-11',
+      articleHref: '/moje-li-chatgpt-da-preporacha-vashiya-biznes/',
     },
   ] satisfies DigitalTipEpisode[],
 };

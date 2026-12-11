@@ -102,6 +102,8 @@ export function buildBlogPostingSchema(input: {
   dateModified?: string;
   author?: string;
   image?: string;
+  articleSection?: string;
+  keywords?: string[];
 }) {
   return {
     '@context': 'https://schema.org',
@@ -109,6 +111,10 @@ export function buildBlogPostingSchema(input: {
     headline: input.title,
     description: input.description,
     url: input.url,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': input.url,
+    },
     datePublished: input.datePublished,
     dateModified: input.dateModified ?? input.datePublished,
     author: {
@@ -124,6 +130,8 @@ export function buildBlogPostingSchema(input: {
       },
     },
     image: input.image ? absoluteUrl(input.image) : undefined,
+    articleSection: input.articleSection,
+    keywords: input.keywords?.length ? input.keywords.join(', ') : undefined,
     inLanguage: siteConfig.language,
   };
 }

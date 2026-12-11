@@ -28,8 +28,11 @@ const topics = [...new Set(homeDigitalTips.episodes.map((episode) => episode.top
       </ul>
 
       <div class="home-digital-tips__actions">
-        <a href={`/bg${homeDigitalTips.ctaHref}`} class="btn btn--secondary">
-          {homeDigitalTips.ctaLabel}
+        <a href={`/bg${homeDigitalTips.blogCategoryHref}`} class="btn btn--secondary">
+          {homeDigitalTips.blogCategoryLabel}
+        </a>
+        <a href={`/bg${homeDigitalTips.ctaHref}`} class="home-digital-tips__text-link">
+          {homeDigitalTips.ctaLabel} →
         </a>
       </div>
     </div>
@@ -81,8 +84,25 @@ const topics = [...new Set(homeDigitalTips.episodes.map((episode) => episode.top
 
               <div class="digital-tip-card__body">
                 <span class="digital-tip-card__topic">{item.topic}</span>
-                <h3 class="digital-tip-card__title">{item.title}</h3>
+                <h3 class="digital-tip-card__title">
+                  {
+                    item.articleHref ? (
+                      <a href={`/bg${item.articleHref}`} class="digital-tip-card__title-link">
+                        {item.title}
+                      </a>
+                    ) : (
+                      item.title
+                    )
+                  }
+                </h3>
                 <p class="digital-tip-card__summary">{item.summary}</p>
+                {
+                  item.articleHref && (
+                    <a href={`/bg${item.articleHref}`} class="digital-tip-card__link">
+                      Прочети статията →
+                    </a>
+                  )
+                }
               </div>
             </article>
           );

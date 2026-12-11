@@ -1,0 +1,77 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import InnerPageHeader from '@components/ui/InnerPageHeader.astro';
+import BlogListing from '@components/blog/BlogListing.astro';
+import { getCollection } from 'astro:content';
+import {
+  collectActiveBlogCategories,
+  getBlogCategoryByLabel,
+  type BlogCategoryConfig,
+} from '@config/blog-categories';
+import { buildBreadcrumbs } from '@utils/breadcrumbs';
+import { absoluteUrl, buildWebPageSchema, mergeJsonLd } from '@utils/seo';
+
+export async function getStaticPaths() {
+  const allPosts = (await getCollection('blog')).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+  );
+  const categories = collectActiveBlogCategories(allPosts.map((post) => post.data.category));
+
+  return categories.map((category) => ({
+    params: { category: category.slug },
+    props: {
+      category,
+      allPosts,
+      posts: allPosts.filter((post) => getBlogCategoryByLabel(post.data.category)?.slug === category.slug),
+    },
+  }));
+}
+
+interface Props {
+  category: BlogCategoryConfig;
+  posts: Awaited<ReturnType<typeof getCollection<'blog'>>>;
+  allPosts: Awaited<ReturnType<typeof getCollection<'blog'>>>;
+}
+
+const { category, posts, allPosts } = Astro.props;
+const canonical = `/blog/category/${category.slug}/`;
+const pageUrl = absoluteUrl(canonical);
+const breadcrumbs = buildBreadcrumbs(
+  { name: 'Блог', url: '/blog/' },
+  { name: category.label, url: canonical },
+);
+
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: category.label,
+  description: category.description,
+  url: pageUrl,
+  inLanguage: 'bg',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: posts.map((post, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: post.data.title,
+      url: absoluteUrl(`/${post.data.wpSlug ?? post.id}/`),
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title={category.title}
+  description={category.description}
+  canonical={canonical}
+  jsonLd={mergeJsonLd(
+    buildWebPageSchema(category.label, category.description, pageUrl),
+    collectionSchema,
+  )}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="content-page">
+    <InnerPageHeader title={category.label} description={category.description} breadcrumbs={breadcrumbs} />
+    <BlogListing posts={posts} allPosts={allPosts} activeCategory={category} />
+  </section>
+</BaseLayout>
