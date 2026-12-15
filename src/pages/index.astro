@@ -13,7 +13,12 @@ import { buildWebPageSchema, buildLocalBusinessSchema, buildVideoObjectSchema, m
 import { localPresence } from '@config/local-presence';
 import { getPortfolioCategoryLabel } from '@config/portfolio-categories';
 import { getHomePortfolioItems } from '@utils/portfolio-sort';
-import { homeFeaturedPortfolioSlugs, homeExcludedPortfolioSlugs, homeDigitalTips } from '@config/home-page';
+import {
+  homeFeaturedPortfolioSlugs,
+  homeExcludedPortfolioSlugs,
+  homeDigitalTips,
+  homeAiVideosPromo,
+} from '@config/home-page';
 
 const pages = await getCollection('pages');
 const home = pages.find((page) => page.id === 'home') ?? pages.find((page) => page.data.wpSlug === 'home');
@@ -45,6 +50,14 @@ const description =
       address: localPresence.addressFull,
       telephone: localPresence.phoneTel,
       reviews: localPresence.featuredReviews,
+    }),
+    buildVideoObjectSchema({
+      name: homeAiVideosPromo.video.title,
+      description: homeAiVideosPromo.video.description,
+      contentUrl: homeAiVideosPromo.video.src,
+      thumbnailUrl: homeAiVideosPromo.video.poster,
+      uploadDate: homeAiVideosPromo.video.uploadDate,
+      duration: homeAiVideosPromo.video.durationIso,
     }),
     homeDigitalTips.episodes.map((episode) =>
       buildVideoObjectSchema({

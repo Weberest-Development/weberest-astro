@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { service } = Astro.props;
-const { intro } = service;
+const { intro, introStats } = service;
 const images = getServiceImages(service.icon, service.id);
 const introImage = service.intro.image ?? images.intro;
 ---
@@ -24,17 +24,28 @@ const introImage = service.intro.image ?? images.intro;
     </div>
 
     {
-      introImage && (
-        <figure class="service-detail-intro__visual" data-reveal="right" data-reveal-delay="2">
-          <img
-            src={introImage}
-            alt={intro.imageAlt ?? service.title}
-            width="640"
-            height="480"
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
+      introStats && introStats.length > 0 ? (
+        <div class="service-detail-intro__stats" data-reveal="right" data-reveal-delay="2">
+          {introStats.map((stat) => (
+            <div class:list={['service-stat-card', stat.tone && `service-stat-card--${stat.tone}`]}>
+              <strong class="service-stat-card__value">{stat.value}</strong>
+              <span class="service-stat-card__label">{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      ) : (
+        introImage && (
+          <figure class="service-detail-intro__visual" data-reveal="right" data-reveal-delay="2">
+            <img
+              src={introImage}
+              alt={intro.imageAlt ?? service.title}
+              width="640"
+              height="480"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        )
       )
     }
   </div>

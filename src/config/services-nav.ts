@@ -14,6 +14,7 @@ export const servicesNavGroups: ServicesNavGroup[] = [
   {
     label: 'Нови услуги',
     items: [
+      { label: 'AI кратки видеа', href: '/services/ai-videos/', badge: 'Ново' },
       { label: 'AI решения за бизнеса', href: '/services/ai/', badge: 'Ново' },
       { label: 'Интеграции и автоматизация', href: '/services/automation/', badge: 'Ново' },
     ],

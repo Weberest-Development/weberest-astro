@@ -9,6 +9,34 @@ export interface HomeServiceCard extends ServiceCard {
 
 export const homeServicesNew = servicesPageNew;
 
+export const homeAiVideosPromo = {
+  badge: 'НОВО',
+  tag: 'Видео за бизнеса',
+  title: 'AI кратки видеа за бизнеса',
+  lead: 'От 2020 г. потребителите онлайн са с +20% повече, но трафикът към стандартните сайтове спада с около 25%. Създаваме редовни кратки видеа (9:16, до 60 сек.) с ваш дигитален AI аватар и клониран глас - без снимачен екип и без губене на време в монтаж.',
+  bullets: [
+    'Личен дигитален AI аватар, клониран глас и български субтитри',
+    'Вертикален формат 9:16 за TikTok, Instagram Reels, Facebook и YouTube Shorts',
+    '4, 8 или 12 видеа месечно с опция за директно публикуване',
+    'Пакети от 190 EUR / месец без ДДС (0 EUR настройка при 3 месеца)',
+  ],
+  serviceHref: '/services/ai-videos/',
+  serviceLabel: 'Вижте услугата и цените',
+  inquiryHref: '/zapitanie/',
+  inquiryLabel: 'Запитване',
+  video: {
+    src: 'videos/weberest-promo-ai-videos-9x16.mp4',
+    poster: 'images/ai-videos-promo-poster.jpg',
+    title: 'AI кратки видеа за бизнеса - промо видео от Weberest',
+    description:
+      'Кратки вертикални видеа (9:16, до 60 сек.) с дигитален AI аватар и клониран глас за TikTok, Instagram Reels, Facebook и YouTube Shorts.',
+    duration: '0:40',
+    durationIso: 'PT40S',
+    uploadDate: '2026-12-15',
+    caption: 'Реално демо: дигитален AI аватар + клониран глас (0:40)',
+  },
+};
+
 export const homeServicesMain = {
   eyebrow: '02 · Услуги',
   title: 'Цялостни дигитални решения',

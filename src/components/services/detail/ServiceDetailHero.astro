@@ -1,7 +1,9 @@
 ---
 import Breadcrumbs from '@components/ui/Breadcrumbs.astro';
 import ServicesIcon from '@components/services/ServicesIcon.astro';
+import VerticalVideoPlayer from '@components/media/VerticalVideoPlayer.astro';
 import { getServiceImages } from '@config/service-images';
+import { siteConfig } from '@config/site';
 import type { ServiceDetail } from '@config/service-details';
 import type { BreadcrumbItem } from '@utils/breadcrumbs';
 
@@ -13,9 +15,24 @@ interface Props {
 const { service, breadcrumbs } = Astro.props;
 const images = getServiceImages(service.icon, service.id);
 const heroSrc = service.heroImage ?? images.hero;
+const hasVideo = Boolean(service.promoVideo);
+
+const primaryHref = service.heroCta
+  ? service.heroCta.primaryHref.startsWith('#')
+    ? service.heroCta.primaryHref
+    : `/bg${service.heroCta.primaryHref}`
+  : '/bg/it-konsultacia/';
+const primaryLabel = service.heroCta?.primaryLabel ?? 'Заявете оферта';
+
+const secondaryHref = service.heroCta?.secondaryHref
+  ? service.heroCta.secondaryHref.startsWith('#')
+    ? service.heroCta.secondaryHref
+    : `/bg${service.heroCta.secondaryHref}`
+  : '/bg/website-klienti/';
+const secondaryLabel = service.heroCta?.secondaryLabel ?? 'Портфолио';
 ---
 
-<header class="service-detail-hero" id="service-hero">
+<header class:list={['service-detail-hero', hasVideo && 'service-detail-hero--with-video']} id="service-hero">
   <div class="service-detail-hero__bg" aria-hidden="true">
     <img
       class="service-detail-hero__photo"
@@ -37,22 +54,67 @@ const heroSrc = service.heroImage ?? images.hero;
       <Breadcrumbs items={breadcrumbs} variant="inverse" />
     </div>
 
-    <div class="service-detail-hero__content" data-reveal="left">
-      <div class="service-detail-hero__meta">
-        <ServicesIcon icon={service.icon} />
+    <div class:list={['service-detail-hero__layout', hasVideo && 'service-detail-hero__layout--split']}>
+      <div class="service-detail-hero__content" data-reveal="left">
+        <div class="service-detail-hero__meta">
+          <ServicesIcon icon={service.icon} />
+        </div>
+        <div class="service-detail-hero__eyebrow-row">
+          <span class="section-eyebrow">{service.eyebrow}</span>
+        </div>
+        <h1 class="service-detail-hero__title">
+          <span>{service.title}</span>
+          {service.isNew && <span class="service-detail-hero__badge">Ново</span>}
+        </h1>
+        <p class="service-detail-hero__lead">{service.heroLead}</p>
+
+        {
+          service.heroHighlights && service.heroHighlights.length > 0 && (
+            <ul class="service-detail-hero__highlights" aria-label="Ключови факти">
+              {service.heroHighlights.map((item) => (
+                <li class="service-detail-hero__highlight">{item}</li>
+              ))}
+            </ul>
+          )
+        }
+
+        <div class="service-detail-hero__actions">
+          <a href={primaryHref} class="btn btn--primary btn--glow">{primaryLabel}</a>
+          {
+            service.heroCta?.showPhone && (
+              <a href={`tel:${siteConfig.phoneTel}`} class="btn btn--secondary service-detail-hero__phone">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                  <path
+                    fill="currentColor"
+                    d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.47a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.18 2.2z"
+                  />
+                </svg>
+                <span>{siteConfig.phone}</span>
+              </a>
+            )
+          }
+          {
+            (!service.heroCta || service.heroCta.secondaryHref) && (
+              <a href={secondaryHref} class="btn btn--secondary">{secondaryLabel}</a>
+            )
+          }
+        </div>
       </div>
-      <div class="service-detail-hero__eyebrow-row">
-        <span class="section-eyebrow">{service.eyebrow}</span>
-      </div>
-      <h1 class="service-detail-hero__title">
-        <span>{service.title}</span>
-        {service.isNew && <span class="service-detail-hero__badge">Ново</span>}
-      </h1>
-      <p class="service-detail-hero__lead">{service.heroLead}</p>
-      <div class="service-detail-hero__actions">
-        <a href="/bg/website-klienti/" class="btn btn--secondary">Портфолио</a>
-        <a href="/bg/it-konsultacia/" class="btn btn--primary btn--glow">Заявете оферта</a>
-      </div>
+
+      {
+        service.promoVideo && (
+          <div class="service-detail-hero__media" data-reveal="right" data-reveal-delay="2">
+            <VerticalVideoPlayer
+              src={service.promoVideo.src}
+              poster={service.promoVideo.poster}
+              title={service.promoVideo.title}
+              duration={service.promoVideo.duration}
+              caption={service.promoVideo.caption}
+              class="service-detail-hero__player"
+            />
+          </div>
+        )
+      }
     </div>
   </div>
 </header>

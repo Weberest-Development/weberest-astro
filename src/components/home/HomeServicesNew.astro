@@ -1,6 +1,10 @@
 ---
 import ServicesIcon from '@components/services/ServicesIcon.astro';
-import { homeServicesNew } from '@config/home-page';
+import VerticalVideoPlayer from '@components/media/VerticalVideoPlayer.astro';
+import { homeAiVideosPromo, homeServicesNew } from '@config/home-page';
+import { siteConfig } from '@config/site';
+
+const secondaryNewServices = homeServicesNew.items.filter((service) => service.id !== 'ai-videos');
 ---
 
 <section class="home-services-new section section--alt" id="home-services-new">
@@ -11,9 +15,56 @@ import { homeServicesNew } from '@config/home-page';
       <p class="section-lead">{homeServicesNew.intro}</p>
     </div>
 
+    <article class="home-ai-video-spotlight" data-reveal="scale">
+      <div class="home-ai-video-spotlight__copy">
+        <div class="home-ai-video-spotlight__meta">
+          <span class="home-ai-video-spotlight__badge">{homeAiVideosPromo.badge}</span>
+          <span class="home-ai-video-spotlight__tag">{homeAiVideosPromo.tag}</span>
+        </div>
+
+        <div class="home-ai-video-spotlight__title-row">
+          <ServicesIcon icon="video" />
+          <h3 class="home-ai-video-spotlight__title">
+            <a href={`/bg${homeAiVideosPromo.serviceHref}`} class="service-highlight-card__link">
+              {homeAiVideosPromo.title}
+            </a>
+          </h3>
+        </div>
+
+        <p class="home-ai-video-spotlight__lead">{homeAiVideosPromo.lead}</p>
+
+        <ul class="service-list home-ai-video-spotlight__list">
+          {homeAiVideosPromo.bullets.map((bullet) => <li>{bullet}</li>)}
+        </ul>
+
+        <div class="home-ai-video-spotlight__actions">
+          <a href={`/bg${homeAiVideosPromo.serviceHref}`} class="btn btn--primary btn--glow">
+            {homeAiVideosPromo.serviceLabel}
+          </a>
+          <a href={`/bg${homeAiVideosPromo.inquiryHref}`} class="service-cta btn btn--secondary">
+            {homeAiVideosPromo.inquiryLabel}
+          </a>
+          <a href={`tel:${siteConfig.phoneTel}`} class="home-ai-video-spotlight__phone">
+            {siteConfig.phone}
+          </a>
+        </div>
+      </div>
+
+      <div class="home-ai-video-spotlight__media">
+        <VerticalVideoPlayer
+          src={homeAiVideosPromo.video.src}
+          poster={homeAiVideosPromo.video.poster}
+          title={homeAiVideosPromo.video.title}
+          duration={homeAiVideosPromo.video.duration}
+          caption={homeAiVideosPromo.video.caption}
+          class="home-ai-video-spotlight__player"
+        />
+      </div>
+    </article>
+
     <div class="services-highlight-grid">
       {
-        homeServicesNew.items.map((service, index) => (
+        secondaryNewServices.map((service, index) => (
           <article
             class="service-highlight-card"
             data-reveal={index === 0 ? 'left' : 'right'}

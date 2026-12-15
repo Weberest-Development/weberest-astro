@@ -2,6 +2,8 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import ServiceDetailHero from '@components/services/detail/ServiceDetailHero.astro';
 import ServiceDetailIntro from '@components/services/detail/ServiceDetailIntro.astro';
+import ServiceDetailProcess from '@components/services/detail/ServiceDetailProcess.astro';
+import ServiceDetailPricing from '@components/services/detail/ServiceDetailPricing.astro';
 import ServiceDetailBenefits from '@components/services/detail/ServiceDetailBenefits.astro';
 import ServiceDetailSections from '@components/services/detail/ServiceDetailSections.astro';
 import ServiceDetailFaq from '@components/services/detail/ServiceDetailFaq.astro';
@@ -10,7 +12,13 @@ import ServiceHostingPlans from '@components/services/detail/ServiceHostingPlans
 import CtaBanner from '@components/sections/CtaBanner.astro';
 import type { ServiceDetail } from '@config/service-details';
 import { buildBreadcrumbs } from '@utils/breadcrumbs';
-import { buildWebPageSchema, buildFaqSchema, mergeJsonLd } from '@utils/seo';
+import {
+  buildWebPageSchema,
+  buildServiceSchema,
+  buildVideoObjectSchema,
+  buildFaqSchema,
+  mergeJsonLd,
+} from '@utils/seo';
 
 interface Props {
   service: ServiceDetail;
@@ -18,6 +26,7 @@ interface Props {
 
 const { service } = Astro.props;
 const pagePath = service.canonicalPath ?? `/services/${service.id}/`;
+const pageUrl = `https://www.weberest.com/bg${pagePath}`;
 const breadcrumbs = buildBreadcrumbs(
   { name: 'Услуги', url: '/services/' },
   { name: service.title, url: pagePath },
@@ -29,11 +38,18 @@ const breadcrumbs = buildBreadcrumbs(
   description={service.metaDescription}
   canonical={pagePath}
   jsonLd={mergeJsonLd(
-    buildWebPageSchema(
-      service.metaTitle,
-      service.metaDescription,
-      `https://www.weberest.com/bg${pagePath}`,
-    ),
+    buildWebPageSchema(service.metaTitle, service.metaDescription, pageUrl),
+    buildServiceSchema(service.title, service.metaDescription, pageUrl),
+    service.promoVideo
+      ? buildVideoObjectSchema({
+          name: service.promoVideo.title,
+          description: service.promoVideo.description,
+          contentUrl: service.promoVideo.src,
+          thumbnailUrl: service.promoVideo.poster,
+          uploadDate: service.promoVideo.uploadDate,
+          duration: service.promoVideo.durationIso,
+        })
+      : undefined,
     service.faq.length ? buildFaqSchema(service.faq) : undefined,
   )}
   breadcrumbs={breadcrumbs}
@@ -41,6 +57,8 @@ const breadcrumbs = buildBreadcrumbs(
   <article class="service-detail-page">
     <ServiceDetailHero service={service} breadcrumbs={breadcrumbs} />
     <ServiceDetailIntro service={service} />
+    {service.process && <ServiceDetailProcess process={service.process} />}
+    {service.pricing && <ServiceDetailPricing pricing={service.pricing} />}
     {service.hostingPlans && service.hostingPlans.length > 0 ? (
       <ServiceHostingPlans plans={service.hostingPlans} />
     ) : (
@@ -50,16 +68,27 @@ const breadcrumbs = buildBreadcrumbs(
       </>
     )}
     <CtaBanner
-      title="Получете безплатна оферта"
-      text="Свържете се с нас и разберете как можем да помогнем на вашия бизнес. Ще подготвим персонално предложение, съобразено с вашите нужди и бюджет."
-      href="/it-konsultacia/"
-      label="Заявете консултация"
+      title={service.ctaBanner?.title ?? 'Получете безплатна оферта'}
+      text={service.ctaBanner?.text ??
+        'Свържете се с нас и разберете как можем да помогнем на вашия бизнес. Ще подготвим персонално предложение, съобразено с вашите нужди и бюджет.'}
+      href={service.ctaBanner?.href ?? '/it-konsultacia/'}
+      label={service.ctaBanner?.label ?? 'Заявете консултация'}
+      showPhone={service.ctaBanner?.showPhone}
       class="service-detail-page__cta"
     />
     <ServiceDetailFaq service={service} />
     <ServiceDetailRelated service={service} />
     {
-      service.hostingPlans?.length ? (
+      service.finalCta ? (
+        <CtaBanner
+          title={service.finalCta.title}
+          text={service.finalCta.text}
+          href={service.finalCta.href}
+          label={service.finalCta.label}
+          showPhone={service.finalCta.showPhone}
+          class="service-detail-page__cta service-detail-page__cta--final"
+        />
+      ) : service.hostingPlans?.length ? (
         <CtaBanner
           title="Нуждаете се от хостинг за вашия сайт?"
           text="Свържете се с нас за безплатна консултация и активиране на хостинг пакет Weberest Старт или Weberest Про."

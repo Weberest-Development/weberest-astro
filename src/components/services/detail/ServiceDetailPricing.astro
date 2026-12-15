@@ -1,0 +1,92 @@
+---
+import type { ServicePricingConfig } from '@config/service-details';
+import { siteConfig } from '@config/site';
+
+interface Props {
+  pricing: ServicePricingConfig;
+}
+
+const { pricing } = Astro.props;
+---
+
+<section class="service-pricing section" id="service-pricing">
+  <div class="service-pricing__inner">
+    <div class="service-pricing__head" data-reveal="left">
+      {pricing.eyebrow && <span class="section-eyebrow">{pricing.eyebrow}</span>}
+      <h2 class="section-title">{pricing.title}</h2>
+      {pricing.lead && <p class="section-lead">{pricing.lead}</p>}
+    </div>
+
+    {
+      pricing.setup && (
+        <div class="service-pricing__setup" data-reveal="scale">
+          <div class="service-pricing__setup-copy">
+            <div class="service-pricing__setup-top">
+              <h3 class="service-pricing__setup-title">{pricing.setup.title}</h3>
+              <span class="service-pricing__setup-promo">{pricing.setup.promoBadge}</span>
+            </div>
+            <p class="service-pricing__setup-desc">{pricing.setup.description}</p>
+          </div>
+          <div class="service-pricing__setup-price-wrap">
+            <span class="service-pricing__setup-price">{pricing.setup.price}</span>
+            <span class="service-pricing__setup-note">еднократно, без ДДС</span>
+          </div>
+        </div>
+      )
+    }
+
+    <div class="service-pricing__grid">
+      {
+        pricing.plans.map((plan, index) => (
+          <article class:list={['pricing-plan', plan.featured && 'pricing-plan--featured']}>
+            <div
+              class="pricing-plan__body"
+              data-reveal="scale"
+              data-reveal-delay={String(index + 1)}
+            >
+              {plan.badge && <span class="pricing-plan__badge">{plan.badge}</span>}
+              <header class="pricing-plan__header">
+                <h3 class="pricing-plan__name">{plan.name}</h3>
+                <p class="pricing-plan__subtitle">{plan.subtitle}</p>
+                <p class="pricing-plan__price">
+                  <span class="pricing-plan__amount">{plan.price}</span>
+                  <span class="pricing-plan__period">/ {plan.period}</span>
+                </p>
+              </header>
+
+              <ul class="pricing-plan__features">
+                {
+                  plan.features.map((feature) => (
+                    <li class="pricing-plan__feature">
+                      <span class="pricing-plan__check" aria-hidden="true">✓</span>
+                      <span>{feature}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+
+              <a
+                href={`/bg${plan.ctaHref}`}
+                class:list={[
+                  'btn',
+                  plan.featured ? 'btn--primary btn--glow' : 'btn--secondary',
+                  'pricing-plan__cta',
+                ]}
+              >
+                {plan.ctaLabel}
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="service-pricing__footer" data-reveal="left">
+      {pricing.vatNote && <p class="service-pricing__vat">{pricing.vatNote}</p>}
+      <p class="service-pricing__phone">
+        Нуждаете се от съвет за подходящ пакет? Обадете се на
+        <a href={`tel:${siteConfig.phoneTel}`}>{siteConfig.phone}</a>
+      </p>
+    </div>
+  </div>
+</section>

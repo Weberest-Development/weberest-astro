@@ -1,0 +1,99 @@
+---
+interface Props {
+  src: string;
+  poster: string;
+  title: string;
+  duration?: string;
+  caption?: string;
+  class?: string;
+}
+
+const { src, poster, title, duration, caption, class: className } = Astro.props;
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const videoUrl = src.startsWith('/') ? src : `${baseUrl}${src}`;
+const posterUrl = poster.startsWith('/') ? poster : `${baseUrl}${poster}`;
+---
+
+<div class:list={['vertical-video', className]} data-vertical-player>
+  <div class="vertical-video__frame">
+    <div class="vertical-video__stage">
+      <video
+        class="vertical-video__media"
+        poster={posterUrl}
+        preload="none"
+        playsinline
+        data-vertical-video
+      >
+        <source src={videoUrl} type="video/mp4" />
+        Вашият браузър не поддържа възпроизвеждане на видео.
+      </video>
+
+      <button
+        type="button"
+        class="vertical-video__trigger"
+        data-vertical-play
+        aria-label={`Пусни видеото: ${title}`}
+      >
+        <span class="vertical-video__play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path
+              fill="currentColor"
+              d="M8 5.14v13.72a1 1 0 001.53.85l10.8-6.86a1 1 0 000-1.7L9.53 4.29A1 1 0 008 5.14z"
+            />
+          </svg>
+        </span>
+
+        <span class="vertical-video__hint">
+          Гледайте демо{duration ? ` (${duration})` : ''}
+        </span>
+      </button>
+    </div>
+  </div>
+  {caption && <p class="vertical-video__caption">{caption}</p>}
+</div>
+
+<script>
+  const players = Array.from(document.querySelectorAll<HTMLElement>('[data-vertical-player]'));
+
+  function pauseAllOtherVideos(activeVideo: HTMLVideoElement) {
+    document.querySelectorAll<HTMLVideoElement>('video').forEach((video) => {
+      if (video !== activeVideo && !video.paused) {
+        video.pause();
+      }
+    });
+  }
+
+  for (const player of players) {
+    if (player.dataset.verticalBound === 'true') continue;
+    player.dataset.verticalBound = 'true';
+
+    const video = player.querySelector<HTMLVideoElement>('[data-vertical-video]');
+    const trigger = player.querySelector<HTMLButtonElement>('[data-vertical-play]');
+    if (!video || !trigger) continue;
+
+    trigger.addEventListener('click', () => {
+      pauseAllOtherVideos(video);
+      video.controls = true;
+      player.classList.add('is-playing');
+      video.play().catch(() => {
+        /* playback requires user gesture or failed to load */
+      });
+    });
+
+    video.addEventListener('play', () => {
+      pauseAllOtherVideos(video);
+      video.controls = true;
+      player.classList.add('is-playing');
+    });
+
+    video.addEventListener('ended', () => {
+      player.classList.remove('is-playing');
+      video.controls = false;
+      video.load();
+    });
+  }
+</script>

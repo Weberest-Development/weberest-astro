@@ -16,6 +16,76 @@ export interface ServiceDetailSection {
   image?: string;
 }
 
+export interface ServicePromoVideo {
+  src: string;
+  poster: string;
+  title: string;
+  description: string;
+  duration: string;
+  durationIso: string;
+  uploadDate: string;
+  caption?: string;
+}
+
+export interface ServiceHeroCta {
+  primaryLabel: string;
+  primaryHref: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  showPhone?: boolean;
+}
+
+export interface ServiceIntroStat {
+  value: string;
+  label: string;
+  tone?: 'positive' | 'warning' | 'accent';
+}
+
+export interface ServiceProcessConfig {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  steps: {
+    number: string;
+    title: string;
+    description: string;
+  }[];
+}
+
+export interface ServicePricingPlan {
+  name: string;
+  subtitle: string;
+  price: string;
+  period: string;
+  badge?: string;
+  featured?: boolean;
+  features: string[];
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+export interface ServicePricingConfig {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  vatNote?: string;
+  setup?: {
+    title: string;
+    price: string;
+    description: string;
+    promoBadge: string;
+  };
+  plans: ServicePricingPlan[];
+}
+
+export interface ServiceCtaConfig {
+  title: string;
+  text: string;
+  href: string;
+  label: string;
+  showPhone?: boolean;
+}
+
 export interface ServiceDetail {
   id: string;
   icon: ServiceIcon;
@@ -25,27 +95,278 @@ export interface ServiceDetail {
   eyebrow: string;
   heroLead: string;
   heroImage?: string;
+  heroHighlights?: string[];
+  heroCta?: ServiceHeroCta;
+  promoVideo?: ServicePromoVideo;
   intro: {
     title: string;
     paragraphs: string[];
     image?: string;
     imageAlt?: string;
   };
+  introStats?: ServiceIntroStat[];
+  process?: ServiceProcessConfig;
   benefits: {
     title: string;
     intro?: string;
     items: string[];
   };
+  pricing?: ServicePricingConfig;
   sections: ServiceDetailSection[];
   faq: { question: string; answer: string }[];
   relatedLinks?: { label: string; href: string }[];
   hostingPlans?: HostingPlan[];
+  ctaBanner?: ServiceCtaConfig;
+  finalCta?: ServiceCtaConfig;
   /** Път за canonical URL – по подразбиране `/services/{id}/` */
   canonicalPath?: string;
   isNew?: boolean;
 }
 
 export const serviceDetails: ServiceDetail[] = [
+  {
+    id: 'ai-videos',
+    icon: 'video',
+    title: 'AI кратки видеа за бизнеса',
+    metaTitle: 'AI кратки видеа за бизнеса | TikTok, Reels и Shorts | Weberest',
+    metaDescription:
+      'Редовни кратки видеа (9:16, до 60 сек.) с дигитален AI аватар и клониран глас за TikTok, Instagram Reels, Facebook и YouTube Shorts. Пакети от 190 EUR/мес.',
+    eyebrow: 'Weberest | Нова услуга',
+    heroLead:
+      'Редовни кратки видеа (9:16, до 60 сек.) с ваш дигитален AI аватар и клониран глас - собствен видео канал за бизнеса без снимачен екип, без заставане пред камера и без губене на време в монтаж.',
+    isNew: true,
+    heroHighlights: [
+      '+20% потребители онлайн от 2020 г.',
+      '-25% трафик към стандартните сайтове',
+      'Пакети от 190 EUR / месец без ДДС',
+    ],
+    heroCta: {
+      primaryLabel: 'Изпратете запитване',
+      primaryHref: '/zapitanie/',
+      secondaryLabel: 'Вижте пакетите',
+      secondaryHref: '#service-pricing',
+      showPhone: true,
+    },
+    promoVideo: {
+      src: 'videos/weberest-promo-ai-videos-9x16.mp4',
+      poster: 'images/ai-videos-promo-poster.jpg',
+      title: 'AI кратки видеа за бизнеса - демо видео от Weberest',
+      description:
+        'Демонстрация на кратко вертикално видео (9:16), създадено с дигитален AI аватар, клониран глас, динамични графики и български субтитри.',
+      duration: '0:40',
+      durationIso: 'PT40S',
+      uploadDate: '2026-12-15',
+      caption: 'Демо видео (9:16): дигитален AI аватар, клониран глас и български субтитри',
+    },
+    intro: {
+      title: 'Къде отиде вниманието на клиентите ви',
+      paragraphs: [
+        'От 2020 г. потребителите онлайн са с +20% повече, но трафикът към стандартните сайтове спада с около 25%, защото хората гледат кратки видеа в TikTok, Instagram Reels, Facebook и YouTube Shorts.',
+        'Когато бизнесът ви присъства само със сайт или редки публикации, губите директен контакт с потенциални клиенти точно там, където те прекарват по-голямата част от времето си всеки ден.',
+        'С нашите AI кратки видеа получавате редовен собствен видео канал във формат 9:16 (до 60 сек.) с дигитален AI аватар и клониран глас - без снимачен екип, без да заставате пред камера всяка седмица и без часове в монтаж.',
+      ],
+    },
+    introStats: [
+      {
+        value: '+20%',
+        label: 'Повече потребители онлайн спрямо 2020 г.',
+        tone: 'positive',
+      },
+      {
+        value: '-25%',
+        label: 'Спад на трафика към стандартните сайтове',
+        tone: 'warning',
+      },
+      {
+        value: '4 канала',
+        label: 'TikTok, Instagram Reels, Facebook и YouTube Shorts',
+        tone: 'accent',
+      },
+      {
+        value: '0 снимачни дни',
+        label: 'След еднократното обучение на аватара и гласа',
+        tone: 'positive',
+      },
+    ],
+    process: {
+      eyebrow: 'Как работи процесът',
+      title: 'От идея до готови видеа в 4 ясни стъпки',
+      lead: 'Поемаме цялата организация и продукция, а от вас е нужно само одобрение на темите и сценариите.',
+      steps: [
+        {
+          number: '01',
+          title: 'Обучение на AI аватар, глас и шаблон',
+          description:
+            'Еднократно обучаваме вашия личен дигитален AI аватар, клониран глас и бранд шаблон с лого, цветове и стил на субтитрите.',
+        },
+        {
+          number: '02',
+          title: 'Избор на теми и сценарии',
+          description:
+            'Подбираме практични теми според бизнеса и клиентите ви и подготвяме кратки, ясни сценарии за одобрение преди продукция.',
+        },
+        {
+          number: '03',
+          title: 'Продукция, графики и субтитри',
+          description:
+            'Изработваме видеата във формат 9:16 (до 60 сек.) с динамични графики, акцентни екрани и четливи български субтитри.',
+        },
+        {
+          number: '04',
+          title: 'Готови файлове или публикуване',
+          description:
+            'Получавате готови за качване файлове или ние публикуваме директно във вашите канали с оптимизирани описания.',
+        },
+      ],
+    },
+    benefits: {
+      title: 'Защо бизнесите избират AI кратки видеа от Weberest',
+      intro: 'Постоянно видео присъствие с предвидим график, фиксиран бюджет и нулево натоварване за екипа ви:',
+      items: [
+        'Ваш личен дигитален AI аватар и естествен клониран глас на български',
+        'Редовни публикации без снимачен екип, студио и сложна подготовка',
+        'Ясни български субтитри и динамични графики за гледане със и без звук',
+        'Един формат (9:16), готов за TikTok, Instagram Reels, Facebook и YouTube Shorts',
+        'Одобрение на сценариите преди изработка на всяко видео',
+        'Възможност за пълно обслужване с директно публикуване и месечен анализ',
+      ],
+    },
+    pricing: {
+      eyebrow: 'Пакети и цени',
+      title: 'Ясни месечни пакети за всеки бизнес',
+      lead: 'Изберете темпото, което отговаря на целите ви. Всички видеа са във формат 9:16, с продължителност до 60 сек.',
+      vatNote: 'Всички посочени цени са в EUR без ДДС.',
+      setup: {
+        title: 'Еднократна настройка',
+        price: '180 EUR',
+        description: 'Обучение на личен AI аватар, клониран глас и бранд шаблон за вашия бизнес.',
+        promoBadge: '0 EUR при предплащане за 3 месеца',
+      },
+      plans: [
+        {
+          name: 'Старт',
+          subtitle: 'За бизнеси, които искат редовно видео присъствие всяка седмица.',
+          price: '190 EUR',
+          period: 'месец',
+          features: [
+            '4 видеа месечно (1 седмично)',
+            'Продължителност до 60 сек., формат 9:16',
+            'Избор на теми и сценарий за всяко видео',
+            'Монтаж, динамични графики и български субтитри',
+            'Готови файлове за качване във вашите канали',
+          ],
+          ctaLabel: 'Изпратете запитване',
+          ctaHref: '/zapitanie/',
+        },
+        {
+          name: 'Бизнес',
+          subtitle: 'Пълна продукция и директно публикуване във всички основни видео платформи.',
+          price: '340 EUR',
+          period: 'месец',
+          badge: 'Препоръчан',
+          featured: true,
+          features: [
+            '8 видеа месечно (2 седмично)',
+            'Продължителност до 60 сек., формат 9:16',
+            'Пълна продукция, графики и български субтитри',
+            'Публикуване в TikTok, Instagram Reels, Facebook и YouTube Shorts',
+            'Оптимизирани описания за всеки канал',
+          ],
+          ctaLabel: 'Изберете Бизнес',
+          ctaHref: '/zapitanie/',
+        },
+        {
+          name: 'Про',
+          subtitle: 'Максимална честота, пълно управление на каналите и месечен анализ.',
+          price: '480 EUR',
+          period: 'месец',
+          features: [
+            '12 видеа месечно (3 седмично)',
+            'Продължителност до 60 сек., формат 9:16',
+            'Пълна продукция, графики и български субтитри',
+            'Публикуване в TikTok, Instagram Reels, Facebook и YouTube Shorts',
+            'Месечен анализ на гледанията и препоръки за теми',
+          ],
+          ctaLabel: 'Изпратете запитване',
+          ctaHref: '/zapitanie/',
+        },
+      ],
+    },
+    sections: [
+      {
+        title: 'За кои бизнеси работят най-добре кратките AI видеа',
+        paragraphs: [
+          'Форматът е особено силен за фирми, при които доверието и ясните отговори на клиентски въпроси водят директно до запитвания и продажби.',
+          'Когато управителят или ключов специалист говори редовно пред аудиторията, хората разпознават марката и се свързват с вас по-лесно.',
+        ],
+        items: [
+          'Услуги за клиенти и B2B компании (счетоводство, право, консултации, IT)',
+          'Медицински, дентални и естетични клиники',
+          'Агенции за недвижими имоти, строителство и ремонти',
+          'Онлайн магазини, автосалони, сервизи, хотели и ресторанти',
+        ],
+      },
+      {
+        title: 'Пълен контрол върху посланията и визията на бранда',
+        paragraphs: [
+          'Всяко видео следва вашия тон на комуникация и визуални стандарти. Не публикуваме нищо без предварително одобрение на сценария.',
+          'Видеата се изработват с ясна типография, контрастни български субтитри и темпо, съобразено с начина, по който хората гледат на телефон.',
+        ],
+        items: [
+          'Предварително съгласуване на теми и текстове',
+          'Бранд цветове, лого и единен визуален стил',
+          'Чисто аудио и четливи субтитри за гледане без звук',
+          'Оптимизирани описания и призиви към действие',
+        ],
+      },
+    ],
+    ctaBanner: {
+      title: 'Искате собствен видео канал за бизнеса си?',
+      text: 'Изпратете ни запитване или се обадете на 0887 288 822. Ще обсъдим подходящите теми и пакет за вашия бизнес.',
+      href: '/zapitanie/',
+      label: 'Изпратете запитване',
+      showPhone: true,
+    },
+    faq: [
+      {
+        question: 'Трябва ли да се снимам за всяко ново видео?',
+        answer:
+          'Не. Заснема се само кратък изходен материал веднъж при първоначалната настройка, с който обучаваме вашия дигитален AI аватар и клониран глас. След това всички месечни видеа се създават без нови снимки.',
+      },
+      {
+        question: 'Мога ли да преглеждам сценариите преди да се изработят видеата?',
+        answer:
+          'Да. Подготвяме темите и сценариите предварително и ги изпращаме за ваше одобрение, за да сте сигурни, че всяко видео предава точната информация за бизнеса ви.',
+      },
+      {
+        question: 'Какво включва еднократната настройка и кога е 0 EUR?',
+        answer:
+          'Еднократната настройка от 180 EUR без ДДС включва обучението на личния ви AI аватар, клонирания глас и бранд шаблона за видеата. При предплащане на избран месечен пакет за 3 месеца настройката е 0 EUR.',
+      },
+      {
+        question: 'Къде могат да се публикуват готовите видеа?',
+        answer:
+          'Всички видеа са във вертикален формат 9:16 (до 60 сек.), подходящ за TikTok, Instagram Reels, Facebook и YouTube Shorts. В пакет Старт получавате готовите файлове, а в пакети Бизнес и Про ние се грижим и за самото публикуване с оптимизирани описания.',
+      },
+      {
+        question: 'Колко време отнема стартирането на услугата?',
+        answer:
+          'След като получим краткия изходен запис и уточним бранд детайлите и първите теми, обучението на аватара и първите готови видеа обикновено са готови в рамките на 5 до 7 работни дни.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'AI решения за бизнеса', href: '/services/ai/' },
+      { label: 'Дигитален маркетинг', href: '/services/marketing/' },
+      { label: 'Изработка на уебсайтове', href: '/services/websites/' },
+    ],
+    finalCta: {
+      title: 'Стартирайте с AI кратки видеа за вашия бизнес',
+      text: 'Попълнете формата за запитване или се обадете на 0887 288 822, за да планираме първите видеа за вашите канали.',
+      href: '/zapitanie/',
+      label: 'Към формата за запитване',
+      showPhone: true,
+    },
+  },
   {
     id: 'ai',
     icon: 'ai',
@@ -130,6 +451,7 @@ export const serviceDetails: ServiceDetail[] = [
       },
     ],
     relatedLinks: [
+      { label: 'AI кратки видеа за бизнеса', href: '/services/ai-videos/' },
       { label: 'Интеграции и автоматизация', href: '/services/automation/' },
       { label: 'Бизнес софтуер', href: '/services/software/' },
       { label: 'IT консултация', href: '/it-konsultacia/' },

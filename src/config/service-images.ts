@@ -27,6 +27,12 @@ function set(
 
 /** Снимки по категория (fallback) */
 export const serviceImagesById: Record<ServiceIcon | 'ai' | 'automation', ServiceImages> = {
+  video: set(
+    'ai-hero.jpg',
+    'digital-marketing.jpg',
+    ['digital-marketing.jpg', 'responsive-mobile.jpg', 'section-team.jpg'],
+    'AI кратки видеа за бизнеса',
+  ),
   ai: set('ai-tech.jpg', 'section-code.jpg', ['ai-hero.jpg', 'section-team.jpg', 'integration-api.jpg'], 'AI решения'),
   automation: set(
     'integration-api.jpg',
@@ -81,6 +87,7 @@ const webDesignImages = set(
 
 /** Уникални снимки за всяка страница на услуга */
 export const serviceImagesBySlug: Record<string, ServiceImages> = {
+  'ai-videos': serviceImagesById.video,
   ai: serviceImagesById.ai,
   automation: serviceImagesById.automation,
   websites: set(

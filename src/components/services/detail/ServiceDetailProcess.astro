@@ -1,0 +1,35 @@
+---
+import type { ServiceProcessConfig } from '@config/service-details';
+
+interface Props {
+  process: ServiceProcessConfig;
+}
+
+const { process } = Astro.props;
+---
+
+<section class="service-detail-process section section--alt" id="service-process">
+  <div class="service-detail-process__inner">
+    <div class="service-detail-process__head" data-reveal="left">
+      {process.eyebrow && <span class="section-eyebrow">{process.eyebrow}</span>}
+      <h2 class="section-title">{process.title}</h2>
+      {process.lead && <p class="section-lead">{process.lead}</p>}
+    </div>
+
+    <ol class="service-process-grid">
+      {
+        process.steps.map((step, index) => (
+          <li
+            class="service-process-card"
+            data-reveal="scale"
+            data-reveal-delay={String((index % 4) + 1)}
+          >
+            <span class="service-process-card__number" aria-hidden="true">{step.number}</span>
+            <h3 class="service-process-card__title">{step.title}</h3>
+            <p class="service-process-card__description">{step.description}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
