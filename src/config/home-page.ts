@@ -18,7 +18,7 @@ export const homeAiVideosPromo = {
     'Личен дигитален AI аватар, клониран глас и български субтитри',
     'Вертикален формат 9:16 за TikTok, Instagram Reels, Facebook и YouTube Shorts',
     '4, 8 или 12 видеа месечно с опция за директно публикуване',
-    'Пакети от 190 EUR / месец без ДДС (0 EUR настройка при 3 месеца)',
+    'Пакети от 250 EUR / месец без ДДС (0 EUR настройка при 3 месеца)',
   ],
   serviceHref: '/services/ai-videos/',
   serviceLabel: 'Вижте услугата и цените',

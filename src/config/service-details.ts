@@ -130,7 +130,7 @@ export const serviceDetails: ServiceDetail[] = [
     title: 'AI кратки видеа за бизнеса',
     metaTitle: 'AI кратки видеа за бизнеса | TikTok, Reels и Shorts | Weberest',
     metaDescription:
-      'Редовни кратки видеа (9:16, до 60 сек.) с дигитален AI аватар и клониран глас за TikTok, Instagram Reels, Facebook и YouTube Shorts. Пакети от 190 EUR/мес.',
+      'Редовни кратки видеа (9:16, до 60 сек.) с дигитален AI аватар и клониран глас за TikTok, Instagram Reels, Facebook и YouTube Shorts. Пакети от 250 EUR/мес.',
     eyebrow: 'Weberest | Нова услуга',
     heroLead:
       'Редовни кратки видеа (9:16, до 60 сек.) с ваш дигитален AI аватар и клониран глас - собствен видео канал за бизнеса без снимачен екип, без заставане пред камера и без губене на време в монтаж.',
@@ -138,7 +138,7 @@ export const serviceDetails: ServiceDetail[] = [
     heroHighlights: [
       '+20% потребители онлайн от 2020 г.',
       '-25% трафик към стандартните сайтове',
-      'Пакети от 190 EUR / месец без ДДС',
+      'Пакети от 250 EUR / месец без ДДС',
     ],
     heroCta: {
       primaryLabel: 'Изпратете запитване',
@@ -246,7 +246,7 @@ export const serviceDetails: ServiceDetail[] = [
         {
           name: 'Старт',
           subtitle: 'За бизнеси, които искат редовно видео присъствие всяка седмица.',
-          price: '190 EUR',
+          price: '250 EUR',
           period: 'месец',
           features: [
             '4 видеа месечно (1 седмично)',
@@ -261,7 +261,7 @@ export const serviceDetails: ServiceDetail[] = [
         {
           name: 'Бизнес',
           subtitle: 'Пълна продукция и директно публикуване във всички основни видео платформи.',
-          price: '340 EUR',
+          price: '360 EUR',
           period: 'месец',
           badge: 'Препоръчан',
           featured: true,
@@ -278,7 +278,7 @@ export const serviceDetails: ServiceDetail[] = [
         {
           name: 'Про',
           subtitle: 'Максимална честота, пълно управление на каналите и месечен анализ.',
-          price: '480 EUR',
+          price: '490 EUR',
           period: 'месец',
           features: [
             '12 видеа месечно (3 седмично)',
