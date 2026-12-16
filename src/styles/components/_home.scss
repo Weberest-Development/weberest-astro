@@ -625,10 +625,55 @@
   }
 }
 
-.digital-tip-card.is-playing .digital-tip-card__trigger {
+.digital-tip-card.is-playing .digital-tip-card__trigger,
+.digital-tip-card.is-previewing .digital-tip-card__trigger {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+.digital-tip-card--video-only {
+  gap: 0;
+  padding: 0.45rem;
+}
+
+.digital-tip-card__sound-hint {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(6, 6, 10, 0.78);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity $transition-fast,
+    visibility $transition-fast,
+    transform $transition-fast,
+    background $transition-fast;
+
+  &:hover {
+    background: rgba(48, 2, 144, 0.92);
+  }
+}
+
+.digital-tip-card.is-previewing:not(.is-playing) .digital-tip-card__sound-hint {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
 }
 
 .digital-tip-card__badges {
