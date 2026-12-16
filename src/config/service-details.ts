@@ -355,6 +355,7 @@ export const serviceDetails: ServiceDetail[] = [
       },
     ],
     relatedLinks: [
+      { label: 'SEO тенденции 2026: Кратки AI видеа', href: '/seo-tendencii-kratki-ai-videa-za-biznesa/' },
       { label: 'AI решения за бизнеса', href: '/services/ai/' },
       { label: 'Дигитален маркетинг', href: '/services/marketing/' },
       { label: 'Изработка на уебсайтове', href: '/services/websites/' },
