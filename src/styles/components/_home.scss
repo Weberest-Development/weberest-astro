@@ -347,6 +347,30 @@
       }
     }
   }
+
+  &--three {
+    .home-digital-tips__inner {
+      @include respond(lg) {
+        grid-template-columns: minmax(0, 0.31fr) minmax(0, 0.69fr);
+        align-items: center;
+        gap: clamp(1.35rem, 2.6vw, 2.25rem);
+      }
+    }
+
+    .home-digital-tips__intro {
+      @include respond(lg) {
+        gap: 0.85rem;
+
+        .section-title {
+          font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+        }
+
+        .section-lead {
+          font-size: 0.96rem;
+        }
+      }
+    }
+  }
 }
 
 .home-digital-tips__intro {
@@ -454,6 +478,69 @@
 
   @include respond(lg) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.home-digital-tips--three {
+  .home-digital-tips__grid {
+    @include respond(md) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    @include respond(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+  }
+
+  .digital-tip-card {
+    @include respond(lg) {
+      gap: 0.7rem;
+      padding: 0.5rem;
+    }
+  }
+
+  .digital-tip-card__play {
+    @include respond(lg) {
+      width: 3.45rem;
+      height: 3.45rem;
+
+      svg {
+        width: 1.4rem;
+        height: 1.4rem;
+      }
+    }
+  }
+
+  .digital-tip-card__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+
+    @include respond(lg) {
+      padding: 0.1rem 0.35rem 0.35rem;
+    }
+  }
+
+  .digital-tip-card__title {
+    @include respond(lg) {
+      font-size: 0.94rem;
+      line-height: 1.28;
+    }
+  }
+
+  .digital-tip-card__summary {
+    @include respond(lg) {
+      font-size: 0.82rem;
+      line-height: 1.42;
+    }
+  }
+
+  .digital-tip-card__link {
+    margin-top: auto;
+    padding-top: 0.35rem;
   }
 }
 

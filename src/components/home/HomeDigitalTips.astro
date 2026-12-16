@@ -5,12 +5,18 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 
-const isSplitLayout = homeDigitalTips.episodes.length <= 2;
+const episodeCount = homeDigitalTips.episodes.length;
+const isSplitLayout = episodeCount <= 3;
+const isThreeSplit = episodeCount === 3;
 const topics = [...new Set(homeDigitalTips.episodes.map((episode) => episode.topic))];
 ---
 
 <section
-  class:list={['home-digital-tips section section--alt', isSplitLayout && 'home-digital-tips--split']}
+  class:list={[
+    'home-digital-tips section section--alt',
+    isSplitLayout && 'home-digital-tips--split',
+    isThreeSplit && 'home-digital-tips--three',
+  ]}
   id="digital-tips"
   aria-labelledby="home-digital-tips-title"
 >
