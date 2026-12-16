@@ -97,7 +97,7 @@ export interface DigitalTipEpisode {
 
 export const homeDigitalTips = {
   eyebrow: '03 · Дигитални съвети',
-  badge: 'Кратки видео епизоди',
+  badge: 'Кратки видеа',
   title: 'Дигитални съвети от Weberest',
   lead: 'Практични кратки видеа за уеб сайтове, AI видимост и онлайн клиенти — конкретни насоки от опита ни, които можете да приложите веднага.',
   ctaHref: '/it-konsultacia/#contact-form',
@@ -130,6 +130,19 @@ export const homeDigitalTips = {
       posterSrc: 'images/video-posters/digital-tips-ep02.jpg',
       uploadDate: '2026-12-11',
       articleHref: '/moje-li-chatgpt-da-preporacha-vashiya-biznes/',
+    },
+    {
+      id: 'ep03-5-seconds',
+      episode: 'Епизод 03',
+      topic: 'Скорост & UX',
+      title: 'Защо клиентите напускат сайта ви още в първите 5 секунди?',
+      summary: '3 практични стъпки — WebP оптимизация, ясен първи екран и мобилен тест, които превръщат посетителите в клиенти.',
+      duration: '0:57',
+      durationIso: 'PT57S',
+      videoSrc: 'videos/digital-tips/weberest-ep03-5-seconds-9x16.mp4',
+      posterSrc: 'images/video-posters/digital-tips-ep03.jpg',
+      uploadDate: '2026-12-16',
+      articleHref: '/zashto-klientite-napuskat-saita-vi-v-parvite-5-sekundi/',
     },
   ] satisfies DigitalTipEpisode[],
 };

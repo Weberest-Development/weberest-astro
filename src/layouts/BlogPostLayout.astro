@@ -159,7 +159,6 @@ const jsonLd = mergeJsonLd(
                 aria-label={`Пусни видео: ${title}`}
               >
                 <span class="blog-post__reel-badges">
-                  {episode && <span class="blog-post__reel-episode">{episode}</span>}
                   {videoDuration && <span class="blog-post__reel-duration">{videoDuration}</span>}
                 </span>
 
@@ -177,11 +176,11 @@ const jsonLd = mergeJsonLd(
 
           <div class="blog-post__reel-summary">
             <span class="section-eyebrow">
-              {categoryConfig ? `${categoryConfig.label}${episode ? ` · ${episode}` : ''}` : 'Видео'}
+              {categoryConfig ? categoryConfig.label : 'Видео'}
             </span>
             <h2 class="blog-post__reel-heading">Гледайте краткото видео ({videoDuration ?? 'видео'})</h2>
             <p class="blog-post__reel-text">
-              В този кратък епизод обобщаваме най-важното по темата. По-долу в статията ще намерите пълно практическо
+              В това кратко видео обобщаваме най-важното по темата. По-долу в статията ще намерите пълно практическо
               ръководство, конкретни примери и чеклист за действие.
             </p>
             {
