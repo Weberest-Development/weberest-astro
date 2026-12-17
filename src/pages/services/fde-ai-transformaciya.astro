@@ -4,35 +4,45 @@ import FaqAccordion from '@components/sections/FaqAccordion.astro';
 import CtaBanner from '@components/sections/CtaBanner.astro';
 import { siteConfig } from '@config/site';
 
-const pageTitle = 'AI оптимизация на процеси на място за фабрики и бизнеси | Weberest';
-const pageDescription =
-  'Влизаме на място във вашата фабрика или офис, обединяваме разпръснатите ERP, Excel и документи и пускаме работещи AI решения за 2–4 седмици.';
+const pageTitle = 'Бизнес анализ и оптимизация на процеси с AI | Weberest';
+const pageDescription = 'Анализираме работата на място в цеха, склада и офиса. Получавате карта на процесите, оценка на разходите, план за подобрения и работещ прототип.';
 
 const faqItems = [
   {
-    question: 'Какво означава моделът Forward Deployed Engineering (FDE)?',
-    answer:
-      'Това е подходът на компании като Palantir и OpenAI при големи предприятия. Вместо да ви даваме теоретичен доклад от разстояние, нашите инженери идват при вас, наблюдават реалната работа и изграждат работещи системи с AI за седмици.',
+    question: 'Можем ли да спрем след анализа и прототипа?',
+    answer: 'Да. Първият пакет е еднократен. След демонстрацията решавате дали да преминете към внедряване. Ако искате само анализ без прототип, уточнете го на първата среща, за да обсъдим обхвата и цената.',
   },
   {
-    question: 'Трябва ли да сменяме текущото си ERP или счетоводство?',
-    answer:
-      'Не. В почти всички случаи запазваме софтуера, който вече ползвате (ERP, склад, счетоводство, Excel, имейли), и просто ги свързваме в една обща система с AI автоматизации.',
+    question: 'Какво става, ако автоматизацията не си заслужава?',
+    answer: 'Сравняваме очаквания ефект с разходите за разработка и поддръжка. Ако инвестицията не се оправдава, обсъждаме по-прости промени, например отпадане на излишно одобрение.',
   },
   {
-    question: 'Безопасно ли е за фирмените ни тайни и документи?',
-    answer:
-      'Да. Подписваме двустранен договор за конфиденциалност (NDA) преди да започнем. Данните ви остават само при вас и никога не се използват за обучение на публични AI модели.',
+    question: 'Ще се наложи ли да спрем производството?',
+    answer: 'Наблюдаваме обичайната работа. Ако свързването на оборудване изисква прекъсване, предварително съгласуваме с вас подходящ момент и план за възстановяване.',
   },
   {
-    question: 'Колко бързо ще видим реален резултат?',
-    answer:
-      'Одитът на място отнема 2 до 5 дни. В рамките на 2 до 4 седмици получавате плана с точни числа и първото работещо AI решение върху вашите реални данни.',
+    question: 'Какво участие се очаква от нашия екип?',
+    answer: 'Избираме заедно отговорник за процеса. Служителите показват типични задачи и изключения, а вашият ИТ екип може да участва при осигуряването на достъп, тестовете и внедряването.',
   },
   {
-    question: 'Работите ли с фабрики извън Русе?',
-    answer:
-      'Да. Пътуваме на място до фабрики, складове и офиси в цяла България (София, Пловдив, Варна, Стара Загора, Велико Търново, Плевен и др.), както и в чужбина.',
+    question: 'Ако програмите ни не могат да се свържат директно?',
+    answer: 'Проверяваме дали могат да обменят файлове или отчети. Обсъждаме ограниченията и цената на всеки вариант, преди да предложим промяна на софтуера.',
+  },
+  {
+    question: 'Как ще измерим резултата?',
+    answer: 'Избираме показател, например минути за обработка на поръчка или грешки на 100 заявки. Сравняваме сходни периоди и обеми преди и след внедряването. Отчитаме отделно освободените часове и реално намалените разходи.',
+  },
+  {
+    question: 'Кой притежава разработения софтуер?',
+    answer: 'Преди разработката уточняваме в договора правата върху кода, достъпа до него и лицензите за външни компоненти.',
+  },
+  {
+    question: 'Къде се пазят записите и кога се изтриват?',
+    answer: 'Преди запис уточняваме целта, мястото на съхранение, кой има достъп и срока за изтриване. Ако записите са забранени, можем да работим с наблюдения и бележки.',
+  },
+  {
+    question: 'Работите ли извън Русе?',
+    answer: 'Посещаваме предприятия в цяла България. За обекти в чужбина уточняваме условията предварително.',
   },
 ];
 ---
@@ -66,19 +76,16 @@ const faqItems = [
       <div class="fde-hero__inner">
         <div class="fde-hero__badge" data-reveal="left">
           <span class="fde-hero__pulse" aria-hidden="true"></span>
-          <span>За фабрики и сложни бизнеси · Модел Forward Deployed Engineering</span>
+          <span>Бизнес анализ и оптимизация на процеси с AI</span>
         </div>
 
         <h1 class="fde-hero__title" data-reveal="left" data-reveal-delay="1">
-          Идваме на място.<br />
-          <span>Обединяваме системите.</span><br />
-          Пускаме AI за седмици.
+          Откриваме къде губите <span>време и пари</span> и как да намалите загубите.
         </h1>
 
         <p class="fde-hero__lead" data-reveal="left" data-reveal-delay="2">
-          По модела на <strong>Palantir и OpenAI</strong> — вместо 18-месечни проекти и скучни доклади, нашите
-          инженери идват в цеха и офиса ви, виждат къде се губи време и пускат работещи AI решения върху вашите реални
-          данни.
+          Идваме във вашето предприятие, разговаряме с екипа и проследяваме работата от цеха до офиса.
+          Изчисляваме цената на забавянията и предлагаме конкретни промени. Когато има полза, свързваме програмите ви и автоматизираме задачи с изкуствен интелект (AI).
         </p>
 
         <div class="fde-hero__pills" data-reveal="left" data-reveal-delay="2">
@@ -87,26 +94,26 @@ const faqItems = [
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
               <circle cx="12" cy="10" r="3" />
             </svg>
-            На място при вас
+            Анализ на място
           </span>
           <span class="fde-hero__pill">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
               <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
             </svg>
-            Всички системи в една
+            План и бюджет
           </span>
           <span class="fde-hero__pill">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
               <path d="M7 11V7a5 5 0 0 1 10 0v4" />
             </svg>
-            Пълен NDA и сигурност
+            Работещ прототип
           </span>
         </div>
 
         <div class="fde-hero__actions" data-reveal="left" data-reveal-delay="3">
           <a href="/bg/zapitanie/" class="btn btn--primary btn--glow">Безплатна 30-мин. среща</a>
-          <a href="#fde-calculator" class="btn btn--secondary">Сметнете скритите загуби</a>
+          <a href="#fde-onsite" class="btn btn--secondary">Вижте как работим</a>
           <a href={`tel:${siteConfig.phoneTel}`} class="btn btn--secondary">
             <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor">
               <path
@@ -120,7 +127,7 @@ const faqItems = [
         <div class="fde-hero__metrics" data-reveal="scale" data-reveal-delay="3">
           <div class="fde-metric-card">
             <strong class="fde-metric-card__value fde-metric-card__value--cyan">2–5 дни</strong>
-            <span class="fde-metric-card__label">Реален анализ на място при вас</span>
+            <span class="fde-metric-card__label">Анализ на място</span>
           </div>
           <div class="fde-metric-card">
             <strong class="fde-metric-card__value fde-metric-card__value--emerald">2–4 седм.</strong>
@@ -131,109 +138,218 @@ const faqItems = [
             <span class="fde-metric-card__label">Опит в бизнес софтуер и интеграции</span>
           </div>
           <div class="fde-metric-card">
-            <strong class="fde-metric-card__value">Без смяна</strong>
-            <span class="fde-metric-card__label">Свързваме текущите ви програми</span>
+            <strong class="fde-metric-card__value">1 процес</strong>
+            <span class="fde-metric-card__label">За първия тест с ваши данни</span>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- =================================================================== -->
-    <!-- 2. SPEED COMPARISON                                                 -->
-    <!-- =================================================================== -->
-    <section class="fde-section" id="fde-why">
+
+    <section class="fde-section fde-section--alt" id="fde-why">
+      <div class="fde-container">
+        <div class="fde-section-head">
+          <span class="section-eyebrow">01 · За кого е услугата</span>
+          <h2 class="section-title">Разпознавате ли тези проблеми?</h2>
+          <p class="section-lead">Работим с производители, складове, логистични и търговски компании, в които една задача минава през няколко отдела.</p>
+        </div>
+        <div class="fde-industries">
+          <article class="fde-industry-card">
+            <h3>Поръчки</h3>
+            <ul>
+              <li>Една заявка се преписва от имейл в няколко програми.</li>
+              <li>Грешен код връща поръчката за корекция.</li>
+            </ul>
+          </article>
+          <article class="fde-industry-card">
+            <h3>Склад</h3>
+            <ul>
+              <li>За всяка наличност някой звъни в склада.</li>
+              <li>Липсващ материал се открива чак при старта на смяната.</li>
+            </ul>
+          </article>
+          <article class="fde-industry-card">
+            <h3>Производство</h3>
+            <ul>
+              <li>Престоите се записват на хартия.</li>
+              <li>Причините за забавянето се губят между смените.</li>
+            </ul>
+          </article>
+          <article class="fde-industry-card">
+            <h3>Управление</h3>
+            <ul>
+              <li>Само един човек знае как да сглоби отчета.</li>
+              <li>Ръководството чака дни за справка.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="fde-section" id="fde-onsite">
       <div class="fde-container">
         <div class="fde-section-head" data-reveal="left">
-          <span class="section-eyebrow">01 · Защо този подход работи</span>
-          <h2 class="section-title">Реален резултат за седмици — не чакане с години</h2>
+          <span class="section-eyebrow">02 · Анализ на място</span>
+          <h2 class="section-title">Хората, които ви слушат, пишат и софтуера</h2>
           <p class="section-lead">
-            Повечето проекти за дигитализация се проточват твърде дълго. С нашия подход виждате работещ резултат още
-            първия месец.
+            За 2–5 дни проследяваме избран процес от начало до край. Отбелязваме къде хората чакат, преписват данни или поправят грешки.
           </p>
         </div>
 
-        <div class="fde-compare-grid">
-          <div class="fde-timeline-chart" data-reveal="left">
-            <div class="fde-timeline-chart__header">
-              <h3>Колко време минава до първия резултат</h3>
-              <span>Ясно сравнение</span>
+        <div class="fde-onsite-layout">
+          <figure class="fde-photo-frame" data-reveal="left">
+            <img
+              src="/bg/images/services/fde/fde-onsite-audit.jpg"
+              alt="Екип на Weberest провежда интервюта и анализ на място в производствено предприятие"
+              width="1408"
+              height="768"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="fde-photo-frame__overlay"></div>
+            <span class="fde-photo-frame__badge">
+              <span class="fde-hero__pulse" aria-hidden="true"></span>
+              На място · Дни 1–5
+            </span>
+            <figcaption class="fde-photo-frame__caption">
+              <strong>До хората, които движат работата</strong>
+              <span>Сравняваме описаните процедури с ежедневната работа.</span>
+            </figcaption>
+          </figure>
+
+          <div class="fde-methods-grid" data-reveal="right" data-reveal-delay="1">
+            <div class="fde-method-card">
+              <div class="fde-method-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h3>Разговори с екипа</h3>
+              <p>Питаме операторите, началниците на смени и управителите какво ги бави.</p>
             </div>
 
-            <div class="fde-bar-group">
-              <div class="fde-bar-row">
-                <div class="fde-bar-row__top">
-                  <span class="fde-bar-row__label">Смяна с голямо ERP</span>
-                  <span class="fde-bar-row__time fde-bar-row__time--slow">12 – 18 месеца</span>
-                </div>
-                <div class="fde-bar-row__track">
-                  <div class="fde-bar-row__seg fde-bar-row__seg--muted" style="width: 30%">Планиране</div>
-                  <div class="fde-bar-row__seg fde-bar-row__seg--muted" style="width: 44%">Тежко внедряване</div>
-                  <div class="fde-bar-row__seg fde-bar-row__seg--rose" style="width: 26%">Тестове</div>
-                </div>
-                <p class="fde-bar-row__note">Висока цена, дълга промяна и напрежение в екипа.</p>
+            <div class="fde-method-card">
+              <div class="fde-method-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="23 7 16 12 23 17 23 7" />
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                </svg>
               </div>
-
-              <div class="fde-bar-row">
-                <div class="fde-bar-row__top">
-                  <span class="fde-bar-row__label">Само консултанти</span>
-                  <span class="fde-bar-row__time fde-bar-row__time--mid">3 – 6 месеца (само доклад)</span>
-                </div>
-                <div class="fde-bar-row__track">
-                  <div class="fde-bar-row__seg fde-bar-row__seg--amber" style="width: 48%">Одит на хартия</div>
-                  <div class="fde-bar-row__seg fde-bar-row__seg--muted" style="width: 52%">Без готов софтуер</div>
-                </div>
-                <p class="fde-bar-row__note">Казват ви какво да правите, но не изграждат системата.</p>
-              </div>
-
-              <div class="fde-bar-row">
-                <div class="fde-bar-row__top">
-                  <span class="fde-bar-row__label">Weberest на място (FDE + AI)</span>
-                  <span class="fde-bar-row__time fde-bar-row__time--fast">2 – 4 седмици → Работещ прототип</span>
-                </div>
-                <div class="fde-bar-row__track">
-                  <div class="fde-bar-row__seg fde-bar-row__seg--fde" style="width: 28%">Одит + Прототип</div>
-                  <div class="fde-bar-row__seg fde-bar-row__seg--fde" style="width: 24%; opacity: 0.78">Обединяване</div>
-                </div>
-                <p class="fde-bar-row__note">
-                  <strong>Свързваме това, което вече имате</strong>, и пускаме първата автоматизация веднага.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="fde-diff-cards" data-reveal="right" data-reveal-delay="1">
-            <div class="fde-diff-card">
-              <span class="fde-diff-card__tag">Познато ли ви е?</span>
-              <h4>Едни и същи данни се пишат по 3 пъти</h4>
-              <p>
-                Заявката идва по имейл или Viber, преписва се в Excel, после в склада, после в счетоводството. Всеки ден
-                изтичат часове и стават скъпи грешки.
-              </p>
+              <h3>Снимки, видео и аудио</h3>
+              <p>Правим записи само при нужда и с изрично съгласие.</p>
             </div>
 
-            <div class="fde-diff-card fde-diff-card--highlight">
-              <span class="fde-diff-card__tag fde-diff-card__tag--brand">Как го решаваме ние</span>
-              <h4>Хората, които ви слушат, пишат и софтуера</h4>
-              <p>
-                Без посредници и загуба в превода. Нашите инженери виждат проблема с очите си и го превръщат в
-                <strong>проста, обединена система</strong>, която екипът ви ползва с лекота.
-              </p>
+            <div class="fde-method-card">
+              <div class="fde-method-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </div>
+              <h3>Реални документи</h3>
+              <p>Сравняваме заявки, наряди и фактури, за да открием повторно въвеждане.</p>
+            </div>
+
+            <div class="fde-method-card">
+              <div class="fde-method-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </div>
+              <h3>Връзки между програмите</h3>
+              <p>Проверяваме какви данни могат да обменят програмите и машините ви.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 3. INTERACTIVE ARCHITECTURE DIAGRAM (LIGHT & DARK NATIVE)           -->
-    <!-- =================================================================== -->
+    <section class="fde-section fde-section--alt" id="fde-report">
+      <div class="fde-container">
+        <div class="fde-section-head">
+          <span class="section-eyebrow">03 · Резултат от анализа</span>
+          <h2 class="section-title">Какво получавате срещу цената на одита?</h2>
+          <p class="section-lead">Получавате доклад и работещ прототип за избран процес. По тях решавате дали и къде да инвестирате.</p>
+        </div>
+        <div class="fde-industries">
+          <article class="fde-industry-card">
+            <h3>Карта на процеса</h3>
+            <ul>
+              <li>Кой изпълнява всяка стъпка и с какви данни</li>
+              <li>Къде има чакане, грешки и двойна работа</li>
+            </ul>
+          </article>
+          <article class="fde-industry-card">
+            <h3>Оценка на загубите</h3>
+            <ul>
+              <li>Часове за всяка операция и годишната им стойност</li>
+              <li>Източници на данните и допускания в сметките</li>
+            </ul>
+          </article>
+          <article class="fde-industry-card">
+            <h3>План за промени</h3>
+            <ul>
+              <li>Какво може да се опрости още сега</li>
+              <li>Приоритети, бюджет, срокове и очаквана възвръщаемост</li>
+            </ul>
+          </article>
+          <article class="fde-industry-card">
+            <h3>Работещ прототип</h3>
+            <ul>
+              <li>Демонстрация с ваши примерни документи</li>
+              <li>Показатели за сравнение преди и след внедряването</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="fde-section" id="fde-example">
+      <div class="fde-container">
+        <div class="fde-section-head">
+          <span class="section-eyebrow">04 · Примерен доклад</span>
+          <h2 class="section-title">Пътят на една поръчка във фабрика със 120 служители</h2>
+          <p class="section-lead">Илюстративен сценарий с примерни числа. Резултатите не са от клиентски проект.</p>
+        </div>
+        <div class="fde-example-grid">
+          <article class="fde-industry-card">
+            <h3>Днес</h3>
+            <ul>
+              <li>Търговецът преписва заявката от имейл.</li>
+              <li>Звъни в склада, за да провери материалите.</li>
+              <li>Началникът раздава задачите на хартия.</li>
+              <li>Управителят вижда закъснението в петъчния отчет.</li>
+            </ul>
+          </article>
+          <article class="fde-industry-card">
+            <h3>След предложените промени</h3>
+            <ul>
+              <li>AI извлича артикулите и количествата за проверка от търговеца.</li>
+              <li>Складовата програма показва липсващите материали.</li>
+              <li>След одобрение операторите получават задачите на таблет.</li>
+              <li>При забавяне управителят получава известие.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="fde-eu-banner">
+          <p>12 души по 2 часа дневно за 240 дни отделят 5 760 часа годишно. При 15 евро на час и 60% по-малко ръчна работа се освобождават <strong>3 456 часа на стойност 51 840 евро годишно</strong>.</p>
+          <a class="btn btn--secondary" href="#fde-calculator">Променете числата</a>
+        </div>
+      </div>
+    </section>
     <section class="fde-section fde-section--alt" id="fde-architecture">
       <div class="fde-container">
         <div class="fde-section-head fde-section-head--center" data-reveal="left">
-          <span class="section-eyebrow">02 · Как изглежда на практика</span>
-          <h2 class="section-title">От 7 разпръснати програми към 1 обща система</h2>
+          <span class="section-eyebrow">05 · Интерактивна схема</span>
+          <h2 class="section-title">Как си обменят данни отделите?</h2>
           <p class="section-lead">
-            Кликнете бутоните по-долу, за да видите разликата между хаоса днес и подредената система след нас.
+            Изберете изглед, за да сравните ръчното прехвърляне на данни със свързаните програми.
           </p>
         </div>
 
@@ -247,7 +363,7 @@ const faqItems = [
                 aria-selected="false"
                 data-arch-btn="before"
               >
-                Сега (Хаос)
+                Преди
               </button>
               <button
                 type="button"
@@ -256,12 +372,11 @@ const faqItems = [
                 aria-selected="true"
                 data-arch-btn="after"
               >
-                След нас (1 обща система)
+                След свързването
               </button>
             </div>
             <p class="fde-arch-caption" id="fde-arch-caption">
-              <strong>Всичко е свързано:</strong> въвежда се веднъж, AI помага с документите, а вие виждате цифрите на
-              живо.
+              Служителят проверява заявката веднъж. Складът и офисът виждат същите данни.
             </p>
           </div>
 
@@ -294,7 +409,7 @@ const faqItems = [
                 ВАШИТЕ ПРОГРАМИ ДНЕС
               </text>
               <text class="fde-svg-head-center" x="520" y="26" font-size="12" font-weight="800" letter-spacing="1.2" text-anchor="middle">
-                WEBEREST СВЪРЗВАЩ СЛОЙ
+                ОБМЕН НА ДАННИ
               </text>
               <text class="fde-svg-head-right" x="913" y="26" font-size="12" font-weight="800" letter-spacing="1.2" text-anchor="middle">
                 КАКВО ПОЛУЧАВАТЕ
@@ -337,7 +452,7 @@ const faqItems = [
                   Една обща система + AI
                 </text>
                 <text x="520" y="189" fill="#f3e8ff" font-size="12.5" font-weight="600" text-anchor="middle">
-                  Свързва данните и чисти рутината
+                  Предава данните между отделите
                 </text>
 
                 <rect x="408" y="208" width="108" height="28" rx="14" fill="rgba(255,255,255,0.16)" />
@@ -347,7 +462,7 @@ const faqItems = [
 
                 <rect x="408" y="246" width="224" height="30" rx="15" fill="rgba(52,211,153,0.22)" stroke="rgba(167,243,208,0.5)" />
                 <text x="520" y="265" fill="#ecfdf5" font-size="11.5" font-weight="700" text-anchor="middle">
-                  ✓ Винаги под ваш контрол &amp; NDA
+                  ✓ Одобрение от служител
                 </text>
               </g>
 
@@ -403,21 +518,21 @@ const faqItems = [
             <div class="fde-arch-legend-item">
               <span class="fde-arch-legend-item__dot fde-arch-legend-item__dot--sources"></span>
               <div>
-                <strong>Не сменяте софтуера си</strong>
+                <strong>Познати програми</strong>
                 <span>Работим директно с програмите, които екипът ви вече познава.</span>
               </div>
             </div>
             <div class="fde-arch-legend-item">
               <span class="fde-arch-legend-item__dot fde-arch-legend-item__dot--core"></span>
               <div>
-                <strong>Умна автоматизация + AI</strong>
+                <strong>Проверка на данните</strong>
                 <span>Системата чете документи, проверява грешки и прехвърля данни сама.</span>
               </div>
             </div>
             <div class="fde-arch-legend-item">
               <span class="fde-arch-legend-item__dot fde-arch-legend-item__dot--outputs"></span>
               <div>
-                <strong>Пълен контрол</strong>
+                <strong>Обща справка</strong>
                 <span>Спестявате часове труд и виждате реалното състояние на бизнеса.</span>
               </div>
             </div>
@@ -425,159 +540,12 @@ const faqItems = [
         </div>
       </div>
     </section>
-
-    <!-- =================================================================== -->
-    <!-- 4. ON-SITE ANALYSIS (PHOTO + 4 SIMPLE CARDS)                        -->
-    <!-- =================================================================== -->
-    <section class="fde-section" id="fde-onsite">
-      <div class="fde-container">
-        <div class="fde-section-head" data-reveal="left">
-          <span class="section-eyebrow">03 · Анализ на място при вас</span>
-          <h2 class="section-title">Не гадаем по телефон — идваме да видим как реално работите</h2>
-          <p class="section-lead">
-            За 2 до 5 дни на място събираме всичко нужно, за да открием къде точно губите време и пари.
-          </p>
-        </div>
-
-        <div class="fde-onsite-layout">
-          <figure class="fde-photo-frame" data-reveal="left">
-            <img
-              src="/bg/images/services/fde/fde-onsite-audit.jpg"
-              alt="Екип на Weberest провежда интервюта и анализ на място в производствено предприятие"
-              width="1408"
-              height="768"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="fde-photo-frame__overlay"></div>
-            <span class="fde-photo-frame__badge">
-              <span class="fde-hero__pulse" aria-hidden="true"></span>
-              На място · Дни 1–5
-            </span>
-            <figcaption class="fde-photo-frame__caption">
-              <strong>До хората, които движат работата</strong>
-              <span>Интервюта, снимки, видео, аудио и реални документи под пълен NDA.</span>
-            </figcaption>
-          </figure>
-
-          <div class="fde-methods-grid" data-reveal="right" data-reveal-delay="1">
-            <div class="fde-method-card">
-              <div class="fde-method-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-              </div>
-              <h3>Разговори с екипа</h3>
-              <p>Кратки срещи с управители, началник смени, диспечери, склад и администрация.</p>
-            </div>
-
-            <div class="fde-method-card">
-              <div class="fde-method-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                  <polygon points="23 7 16 12 23 17 23 7" />
-                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-                </svg>
-              </div>
-              <h3>Снимки, видео и аудио</h3>
-              <p>Заснемаме реалния работен процес и екранните действия (с изрично съгласие), за да не изпуснем детайл.</p>
-            </div>
-
-            <div class="fde-method-card">
-              <div class="fde-method-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                  <line x1="16" y1="13" x2="8" y2="13" />
-                  <line x1="16" y1="17" x2="8" y2="17" />
-                </svg>
-              </div>
-              <h3>Реални документи</h3>
-              <p>Преглеждаме истински фактури, заявки, наряди и Excel таблици — без общи приказки.</p>
-            </div>
-
-            <div class="fde-method-card">
-              <div class="fde-method-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                  <line x1="8" y1="21" x2="16" y2="21" />
-                  <line x1="12" y1="17" x2="12" y2="21" />
-                </svg>
-              </div>
-              <h3>Проверка на софтуерите</h3>
-              <p>Виждаме как да свържем текущите ви ERP, склад, CRM и машини бързо и сигурно.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 5. 4 SIMPLE STEPS                                                   -->
-    <!-- =================================================================== -->
-    <section class="fde-section fde-section--alt" id="fde-process">
-      <div class="fde-container">
-        <div class="fde-section-head fde-section-head--center" data-reveal="left">
-          <span class="section-eyebrow">04 · Как работим</span>
-          <h2 class="section-title">От първа среща до работеща система в 4 стъпки</h2>
-          <p class="section-lead">Просто, подредено и с ясен резултат на всяка стъпка.</p>
-        </div>
-
-        <div class="fde-phases">
-          <article class="fde-phase-card" data-reveal="scale" data-reveal-delay="1">
-            <div class="fde-phase-card__top">
-              <span class="fde-phase-card__num">01</span>
-              <span class="fde-phase-card__duration">Дни 1–5</span>
-            </div>
-            <h3>Анализ на място</h3>
-            <p>Подписваме NDA, идваме при вас и проследяваме реалната работа от цеха до офиса.</p>
-            <div class="fde-phase-card__output">→ Пълна снимка на процесите</div>
-          </article>
-
-          <article class="fde-phase-card" data-reveal="scale" data-reveal-delay="2">
-            <div class="fde-phase-card__top">
-              <span class="fde-phase-card__num">02</span>
-              <span class="fde-phase-card__duration">Седмица 2</span>
-            </div>
-            <h3>План с точни числа</h3>
-            <p>Показваме къде губите часове и пари, и кои 2–3 неща ще се изплатят най-бързо.</p>
-            <div class="fde-phase-card__output">→ Ясен план и бюджет</div>
-          </article>
-
-          <article class="fde-phase-card fde-phase-card--featured" data-reveal="scale" data-reveal-delay="3">
-            <div class="fde-phase-card__top">
-              <span class="fde-phase-card__num">03</span>
-              <span class="fde-phase-card__duration">Седм. 2–4</span>
-            </div>
-            <h3>Първи работещ AI</h3>
-            <p>Пускаме първата автоматизация върху ваши реални данни, за да видите ефекта на живо.</p>
-            <div class="fde-phase-card__output">→ Работещ прототип веднага</div>
-          </article>
-
-          <article class="fde-phase-card" data-reveal="scale" data-reveal-delay="4">
-            <div class="fde-phase-card__top">
-              <span class="fde-phase-card__num">04</span>
-              <span class="fde-phase-card__duration">Месечно / Етапно</span>
-            </div>
-            <h3>Обединяване &amp; Поддръжка</h3>
-            <p>Свързваме всички системи в една, обучаваме екипа и добавяме нови подобрения всеки месец.</p>
-            <div class="fde-phase-card__output">→ Ваш външен AI &amp; IT екип</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 6. WHAT WE BUILD (COMMAND CENTER + 6 CRISP CARDS)                   -->
-    <!-- =================================================================== -->
     <section class="fde-section" id="fde-solutions">
       <div class="fde-container">
         <div class="fde-section-head" data-reveal="left">
-          <span class="section-eyebrow">05 · Какво изграждаме</span>
-          <h2 class="section-title">Решения, които реално пестят часове всеки ден</h2>
-          <p class="section-lead">Подбираме само това, което носи пряка полза за вашата работа.</p>
+          <span class="section-eyebrow">06 · Възможни решения</span>
+          <h2 class="section-title">Какво можем да автоматизираме?</h2>
+          <p class="section-lead">Избираме заедно кои показатели да проследим преди и след промяната.</p>
         </div>
 
         <div class="fde-command-banner" data-reveal="scale">
@@ -591,14 +559,14 @@ const faqItems = [
           />
           <div class="fde-command-banner__scrim"></div>
           <div class="fde-command-banner__content">
-            <h3>Един екран за цялата фирма — вместо 15 Excel файла</h3>
+            <h3>Общ поглед върху производството</h3>
             <p>
-              Поръчки, склад, смени, престои и печалба на живо. Всичко се събира автоматично от текущите ви програми.
+              Управителят вижда кои поръчки закъсняват, къде има престой и какво липсва в склада.
             </p>
             <div class="fde-command-banner__kpis">
-              <span>До 70% по-малко писане на ръка</span>
-              <span>24/7 обработка на заявки</span>
-              <span>0 загубени поръчки</span>
+              <span>Време за обработка</span>
+              <span>Престой по линии</span>
+              <span>Закъснели поръчки</span>
             </div>
           </div>
         </div>
@@ -613,10 +581,10 @@ const faqItems = [
                   <path d="M9 15l2 2 4-4" />
                 </svg>
               </div>
-              <span class="fde-bento-card__impact">5x по-бързо</span>
+              <span class="fde-bento-card__impact">Фактури</span>
             </div>
             <h3>Автоматично четене на документи</h3>
-            <p>AI чете PDF фактури, поръчки и спецификации от имейл и ги вкарва сам в ERP и склада.</p>
+            <p>AI извлича данните от фактури и поръчки. Служител проверява спорните стойности.</p>
           </article>
 
           <article class="fde-bento-card" data-reveal="scale" data-reveal-delay="2">
@@ -627,10 +595,10 @@ const faqItems = [
                   <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
                 </svg>
               </div>
-              <span class="fde-bento-card__impact">0 дублиране</span>
+              <span class="fde-bento-card__impact">Отдели</span>
             </div>
             <h3>Обединяване на програмите</h3>
-            <p>Свързваме ERP, склад, счетоводство, CRM и куриери — въвеждате веднъж, обновява се навсякъде.</p>
+            <p>След одобрение на поръчката складът и счетоводството получават данните автоматично.</p>
           </article>
 
           <article class="fde-bento-card" data-reveal="scale" data-reveal-delay="3">
@@ -641,10 +609,10 @@ const faqItems = [
                   <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                 </svg>
               </div>
-              <span class="fde-bento-card__impact">За 3 секунди</span>
+              <span class="fde-bento-card__impact">Обучение</span>
             </div>
             <h3>Фирмен AI помощник</h3>
-            <p>Знае всички ваши наръчници, рецептури и процедури — помага веднага на технолози и нови служители.</p>
+            <p>Служителите задават въпроси и получават отговори по одобрени инструкции и наръчници.</p>
           </article>
 
           <article class="fde-bento-card" data-reveal="scale" data-reveal-delay="1">
@@ -671,7 +639,7 @@ const faqItems = [
               </div>
               <span class="fde-bento-card__impact">На живо</span>
             </div>
-            <h3>Сменен контрол и табла</h3>
+            <h3>Отчети по смени</h3>
             <p>Престои, брак, натоварване на линии и дневни резултати — видими веднага от компютър или телефон.</p>
           </article>
 
@@ -691,28 +659,24 @@ const faqItems = [
         </div>
       </div>
     </section>
-
-    <!-- =================================================================== -->
-    <!-- 7. INTERACTIVE ROI CALCULATOR                                       -->
-    <!-- =================================================================== -->
     <section class="fde-section fde-section--alt" id="fde-calculator">
       <div class="fde-container">
         <div class="fde-section-head fde-section-head--center" data-reveal="left">
-          <span class="section-eyebrow">06 · Бърз калкулатор</span>
+          <span class="section-eyebrow">07 · Калкулатор</span>
           <h2 class="section-title">Колко ви струва ръчната работа всяка година?</h2>
-          <p class="section-lead">Нагласете 3-те плъзгача според вашата фирма и вижте сметката веднага.</p>
+          <p class="section-lead">Започнете с числата от примера или въведете свои. Изберете каква част от времето смятате, че може да се освободи.</p>
         </div>
 
         <div class="fde-calc" data-reveal="scale">
           <div class="fde-calc__inputs">
             <div class="fde-slider-field">
               <div class="fde-slider-field__top">
-                <label for="calc-people">Колко души правят ръчно въвеждане / справки?</label>
-                <output id="calc-people-out" for="calc-people">20 души</output>
+                <label for="calc-people">Колко души въвеждат данни или правят справки?</label>
+                <output id="calc-people-out" for="calc-people">12 души</output>
               </div>
-              <input id="calc-people" type="range" min="5" max="150" step="5" value="20" />
+              <input id="calc-people" type="range" min="1" max="150" step="1" value="12" />
               <div class="fde-slider-field__scale">
-                <span>5 души</span>
+                <span>1 човек</span>
                 <span>75 души</span>
                 <span>150 души</span>
               </div>
@@ -721,11 +685,11 @@ const faqItems = [
             <div class="fde-slider-field">
               <div class="fde-slider-field__top">
                 <label for="calc-hours">Колко часа дневно губи всеки в преписване и проверки?</label>
-                <output id="calc-hours-out" for="calc-hours">1.5 ч / ден</output>
+                <output id="calc-hours-out" for="calc-hours">2 ч / ден</output>
               </div>
-              <input id="calc-hours" type="range" min="0.5" max="4" step="0.5" value="1.5" />
+              <input id="calc-hours" type="range" min="0.5" max="4" step="0.5" value="2" />
               <div class="fde-slider-field__scale">
-                <span>0.5 ч</span>
+                <span>0,5 ч</span>
                 <span>2 ч</span>
                 <span>4 ч</span>
               </div>
@@ -734,108 +698,119 @@ const faqItems = [
             <div class="fde-slider-field">
               <div class="fde-slider-field__top">
                 <label for="calc-rate">Среден фирмен разход за 1 работен час</label>
-                <output id="calc-rate-out" for="calc-rate">14 EUR / ч</output>
+                <output id="calc-rate-out" for="calc-rate">15 EUR / ч</output>
               </div>
-              <input id="calc-rate" type="range" min="8" max="35" step="1" value="14" />
+              <input id="calc-rate" type="range" min="8" max="35" step="1" value="15" />
               <div class="fde-slider-field__scale">
                 <span>8 EUR</span>
                 <span>20 EUR</span>
                 <span>35 EUR</span>
               </div>
             </div>
+            <div class="fde-slider-field">
+              <div class="fde-slider-field__top">
+                <label for="calc-share">Очаквано намаление на времето</label>
+                <output id="calc-share-out" for="calc-share">60%</output>
+              </div>
+              <input id="calc-share" type="range" min="0" max="100" step="5" value="60" />
+              <div class="fde-slider-field__scale"><span>0%</span><span>50%</span><span>100%</span></div>
+            </div>
           </div>
 
           <div class="fde-calc__results">
             <div>
-              <span class="fde-calc__headline">Скрит разход на година</span>
-              <div class="fde-calc__big-loss" id="calc-annual-loss">100 800 EUR</div>
+              <span class="fde-calc__headline">Годишна стойност на ръчния труд</span>
+              <div class="fde-calc__big-loss" id="calc-annual-loss">86 400 EUR</div>
               <p class="fde-calc__sub">
-                При 240 работни дни — без да броим грешките и забавените поръчки.
+                Сметката е за 240 работни дни. Освободеното време може да се използва за други задачи. Реалното намаление на разходите зависи и от цената на внедряването и поддръжката.
               </p>
             </div>
 
             <div class="fde-calc__stats">
               <div class="fde-calc__mini">
-                <span>Изгубено време / год.</span>
-                <strong id="calc-annual-hours">7 200 ч</strong>
+                <span>Освободени часове годишно</span>
+                <strong id="calc-annual-hours">3 456 ч</strong>
               </div>
               <div class="fde-calc__mini fde-calc__mini--green">
-                <span>Възможно спестяване (60%)</span>
-                <strong id="calc-annual-save">60 480 EUR</strong>
+                <span>Стойност на тези часове</span>
+                <strong id="calc-annual-save">51 840 EUR</strong>
               </div>
             </div>
 
             <a href="/bg/zapitanie/" class="btn btn--primary btn--glow">
-              Поискайте точен разчет за вашата фирма
+              Обсъдете разчета с нас
             </a>
           </div>
         </div>
       </div>
     </section>
+    <section class="fde-section fde-section--alt" id="fde-process">
+      <div class="fde-container">
+        <div class="fde-section-head fde-section-head--center" data-reveal="left">
+          <span class="section-eyebrow">08 · Етапи и срокове</span>
+          <h2 class="section-title">От анализа до внедряването</h2>
+          <p class="section-lead">Ориентировъчни срокове от началото на анализа. Уточняваме ги според броя обекти и сложността на процеса.</p>
+        </div>
 
-    <!-- =================================================================== -->
-    <!-- 8. INDUSTRIES + SECURITY TRUST STRIP                                -->
-    <!-- =================================================================== -->
+        <div class="fde-phases">
+          <article class="fde-phase-card" data-reveal="scale" data-reveal-delay="1">
+            <div class="fde-phase-card__top">
+              <span class="fde-phase-card__num">01</span>
+              <span class="fde-phase-card__duration">Дни 1–5</span>
+            </div>
+            <h3>Анализ на място</h3>
+            <p>Измерваме колко време отнема всяка стъпка.</p>
+            <div class="fde-phase-card__output">→ Карта на процеса</div>
+          </article>
+
+          <article class="fde-phase-card" data-reveal="scale" data-reveal-delay="2">
+            <div class="fde-phase-card__top">
+              <span class="fde-phase-card__num">02</span>
+              <span class="fde-phase-card__duration">Седмица 2</span>
+            </div>
+            <h3>Оценка на ефекта</h3>
+            <p>Подреждаме предложенията по цена и очаквана полза.</p>
+            <div class="fde-phase-card__output">→ Ясен план и бюджет</div>
+          </article>
+
+          <article class="fde-phase-card fde-phase-card--featured" data-reveal="scale" data-reveal-delay="3">
+            <div class="fde-phase-card__top">
+              <span class="fde-phase-card__num">03</span>
+              <span class="fde-phase-card__duration">Седм. 2–4</span>
+            </div>
+            <h3>Тест с ваши данни</h3>
+            <p>Проверяваме как решението се справя с обичайни случаи и изключения.</p>
+            <div class="fde-phase-card__output">→ Работещ прототип</div>
+          </article>
+
+          <article class="fde-phase-card" data-reveal="scale" data-reveal-delay="4">
+            <div class="fde-phase-card__top">
+              <span class="fde-phase-card__num">04</span>
+              <span class="fde-phase-card__duration">По договаряне</span>
+            </div>
+            <h3>Внедряване</h3>
+            <p>След одобрение свързваме програмите, обучаваме екипа и измерваме резултата.</p>
+            <div class="fde-phase-card__output">→ Сравнение преди и след</div>
+          </article>
+        </div>
+      </div>
+    </section>
     <section class="fde-section" id="fde-industries">
       <div class="fde-container">
-        <div class="fde-section-head" data-reveal="left">
-          <span class="section-eyebrow">07 · За кого е подходящо</span>
-          <h2 class="section-title">Най-голяма полза при фирми с много процеси и документи</h2>
-          <p class="section-lead">Подходящо за предприятия с 15 до 500+ служители в цяла България.</p>
-        </div>
-
-        <div class="fde-industries">
-          <article class="fde-industry-card" data-reveal="scale" data-reveal-delay="1">
-            <h3>Фабрики и производства</h3>
-            <ul>
-              <li>Сменни отчети, престои и брак на живо</li>
-              <li>Поръчки и спецификации директно в ERP</li>
-              <li>Планиране на натоварване и доставки</li>
-            </ul>
-          </article>
-
-          <article class="fde-industry-card" data-reveal="scale" data-reveal-delay="2">
-            <h3>Логистика и складове</h3>
-            <ul>
-              <li>AI четене на товарителници и фактури</li>
-              <li>Връзка между склад, транспорт и клиенти</li>
-              <li>Автоматични сигнали при забавяне</li>
-            </ul>
-          </article>
-
-          <article class="fde-industry-card" data-reveal="scale" data-reveal-delay="3">
-            <h3>Търговия на едро и B2B</h3>
-            <ul>
-              <li>Бързи оферти по хиляди артикули</li>
-              <li>24/7 AI чатбот и телефон за партньори</li>
-              <li>Свързване на B2B портал с ERP</li>
-            </ul>
-          </article>
-
-          <article class="fde-industry-card" data-reveal="scale" data-reveal-delay="4">
-            <h3>Строителство и Агро</h3>
-            <ul>
-              <li>Контрол на обекти, машини и материали</li>
-              <li>Мобилни отчети от терен без хартия</li>
-              <li>Единна справка за ръководството</li>
-            </ul>
-          </article>
-        </div>
-
         <div class="fde-trust-strip" id="fde-security" data-reveal="scale">
           <div class="fde-trust-strip__head">
-            <h3>Сигурност и конфиденциалност от първия ден</h3>
-            <span>NDA · GDPR · EU AI Act</span>
+            <h2 class="section-title">Как защитаваме информацията ви?</h2>
+            <span>09 · Поверителност</span>
           </div>
 
           <div class="fde-trust-grid">
             <div class="fde-trust-card">
-              <strong>Двустранен NDA</strong>
-              <p>Подписваме договор за тайна преди първата снимка или документ.</p>
+              <strong>Договор за поверителност</strong>
+              <p>Подписваме го преди достъп до документи или записи.</p>
             </div>
             <div class="fde-trust-card">
-              <strong>Данните остават ваши</strong>
-              <p>Фирмените ви файлове никога не се ползват за обучение на публичен AI.</p>
+              <strong>Външни услуги</strong>
+              <p>Уточняваме предварително кои данни могат да се обработват от външни доставчици и кои остават при вас.</p>
             </div>
             <div class="fde-trust-card">
               <strong>Винаги под ваш контрол</strong>
@@ -843,31 +818,22 @@ const faqItems = [
             </div>
             <div class="fde-trust-card">
               <strong>Спокойствие за екипа</strong>
-              <p>Махаме досадната рутина и грешките — не контролираме и не притискаме хората.</p>
+              <p>Обясняваме на служителите какво наблюдаваме и защо.</p>
             </div>
           </div>
 
-          <div class="fde-eu-banner">
-            <p>
-              <strong>Еврофинансиране:</strong> Докладът и планът от одита могат да послужат като готова техническа
-              обосновка по програми за дигитализация и <strong>Индустрия 4.0 (ПКИП 2021–2027)</strong>.
-            </p>
-            <a href="/bg/zapitanie/" class="btn btn--secondary">Научете повече</a>
-          </div>
+
+
         </div>
       </div>
     </section>
-
-    <!-- =================================================================== -->
-    <!-- 9. PRICING                                                          -->
-    <!-- =================================================================== -->
     <section class="service-pricing section section--alt" id="service-pricing">
       <div class="service-pricing__inner">
         <div class="service-pricing__head" data-reveal="left">
-          <span class="section-eyebrow">08 · Варианти и цени</span>
-          <h2 class="section-title">Ясни условия без скрити такси</h2>
+          <span class="section-eyebrow">10 · Варианти и цени</span>
+          <h2 class="section-title">Колко струват анализът и внедряването?</h2>
           <p class="section-lead">
-            Започнете с кратък одит + прототип на място, за да видите реалния ефект, преди да решите за следваща стъпка.
+            Първо оценявате прототипа. Внедряването и поддръжката се договарят отделно.
           </p>
         </div>
 
@@ -875,7 +841,7 @@ const faqItems = [
           <div class="service-pricing__setup-copy">
             <div class="service-pricing__setup-top">
               <h3 class="service-pricing__setup-title">Първа опознавателна среща (30 мин.)</h3>
-              <span class="service-pricing__setup-promo">100% приспадане на одита при внедряване</span>
+
             </div>
             <p class="service-pricing__setup-desc">
               Онлайн или на място. Преценяваме дали услугата е подходяща за вас и какъв ефект може да очаквате.
@@ -891,9 +857,9 @@ const faqItems = [
           <article class="pricing-plan">
             <div class="pricing-plan__body" data-reveal="scale" data-reveal-delay="1">
               <header class="pricing-plan__header">
-                <h3 class="pricing-plan__name">Одит + Първи AI прототип</h3>
+                <h3 class="pricing-plan__name">Одит и първи прототип</h3>
                 <p class="pricing-plan__subtitle">
-                  2–3 дни на място при вас + точен план с числа + първо работещо решение за 2–3 седмици.
+                  За един избран процес получавате план и прототип за 2–4 седмици от началото на анализа.
                 </p>
                 <p class="pricing-plan__price">
                   <span class="pricing-plan__amount">от 2 900 EUR</span>
@@ -904,7 +870,7 @@ const faqItems = [
               <ul class="pricing-plan__features">
                 <li class="pricing-plan__feature">
                   <span class="pricing-plan__check" aria-hidden="true">✓</span>
-                  <span>2–3 дни присъствие на място (цех и офис)</span>
+                  <span>2–5 дни на място в цеха и офиса</span>
                 </li>
                 <li class="pricing-plan__feature">
                   <span class="pricing-plan__check" aria-hidden="true">✓</span>
@@ -912,7 +878,7 @@ const faqItems = [
                 </li>
                 <li class="pricing-plan__feature">
                   <span class="pricing-plan__check" aria-hidden="true">✓</span>
-                  <span>Карта на загубите и план с възвръщаемост</span>
+                  <span>Оценка на загубите и очакваната възвръщаемост</span>
                 </li>
                 <li class="pricing-plan__feature">
                   <span class="pricing-plan__check" aria-hidden="true">✓</span>
@@ -920,7 +886,7 @@ const faqItems = [
                 </li>
                 <li class="pricing-plan__feature">
                   <span class="pricing-plan__check" aria-hidden="true">✓</span>
-                  <span>100% приспадане при внедряване до 30 дни</span>
+                  <span>Приспадаме цялата цена на одита при внедряване до 30 дни</span>
                 </li>
               </ul>
 
@@ -930,11 +896,11 @@ const faqItems = [
 
           <article class="pricing-plan pricing-plan--featured">
             <div class="pricing-plan__body" data-reveal="scale" data-reveal-delay="2">
-              <span class="pricing-plan__badge">Най-избиран</span>
+              <span class="pricing-plan__badge">Месечен план</span>
               <header class="pricing-plan__header">
-                <h3 class="pricing-plan__name">Ваш външен AI екип</h3>
+                <h3 class="pricing-plan__name">Екип за автоматизация</h3>
                 <p class="pricing-plan__subtitle">
-                  Посветен инженерен екип (Embedded AI Pod), който обединява системите и автоматизира всеки месец.
+                  Екип за автоматизация, който работи по вашите приоритети всеки месец.
                 </p>
                 <p class="pricing-plan__price">
                   <span class="pricing-plan__amount">от 3 900 EUR</span>
@@ -957,7 +923,7 @@ const faqItems = [
                 </li>
                 <li class="pricing-plan__feature">
                   <span class="pricing-plan__check" aria-hidden="true">✓</span>
-                  <span>AI агенти, чатботове, OCR и табла</span>
+                  <span>Чатботове, разчитане на документи и справки</span>
                 </li>
                 <li class="pricing-plan__feature">
                   <span class="pricing-plan__check" aria-hidden="true">✓</span>
@@ -972,7 +938,7 @@ const faqItems = [
           <article class="pricing-plan">
             <div class="pricing-plan__body" data-reveal="scale" data-reveal-delay="3">
               <header class="pricing-plan__header">
-                <h3 class="pricing-plan__name">Големи заводи (Enterprise)</h3>
+                <h3 class="pricing-plan__name">Големи предприятия</h3>
                 <p class="pricing-plan__subtitle">
                   За предприятия с много отдели — етапно плащане или хибриден модел с бонус при резултат.
                 </p>
@@ -989,7 +955,7 @@ const faqItems = [
                 </li>
                 <li class="pricing-plan__feature">
                   <span class="pricing-plan__check" aria-hidden="true">✓</span>
-                  <span>Собствена централна платформа и мобилни app-ове</span>
+                  <span>Централна платформа и мобилни приложения</span>
                 </li>
                 <li class="pricing-plan__feature">
                   <span class="pricing-plan__check" aria-hidden="true">✓</span>
@@ -997,11 +963,11 @@ const faqItems = [
                 </li>
                 <li class="pricing-plan__feature">
                   <span class="pricing-plan__check" aria-hidden="true">✓</span>
-                  <span><strong>Опция Хибрид:</strong> базова такса + % при доказани спестявания</span>
+                  <span>Базова такса и процент от доказаните спестявания по договаряне</span>
                 </li>
                 <li class="pricing-plan__feature">
                   <span class="pricing-plan__check" aria-hidden="true">✓</span>
-                  <span>Изолирани сървъри и пълна сигурност</span>
+                  <span>Изолирани сървъри и контрол на достъпа</span>
                 </li>
               </ul>
 
@@ -1012,7 +978,7 @@ const faqItems = [
 
         <div class="service-pricing__footer" data-reveal="left">
           <p class="service-pricing__vat">
-            Всички цени са в EUR без ДДС. Външните AI API и сървърни разходи се отчитат отделно на реална консумация.
+            Цените са в евро без ДДС. Външните AI услуги и сървърите се заплащат отделно според потреблението.
           </p>
           <p class="service-pricing__phone">
             Искате да поговорим директно? Обадете се на
@@ -1028,7 +994,7 @@ const faqItems = [
     <section class="service-detail-faq section" id="service-faq">
       <div class="service-detail-faq__inner">
         <div class="service-detail-faq__head" data-reveal="left">
-          <span class="section-eyebrow">09 · Въпроси и отговори</span>
+          <span class="section-eyebrow">11 · Въпроси и отговори</span>
           <h2 class="section-title">Най-честите въпроси преди старт</h2>
         </div>
         <div data-reveal="scale" data-reveal-delay="1">
@@ -1038,8 +1004,8 @@ const faqItems = [
     </section>
 
     <CtaBanner
-      title="Искате да видите колко време и пари може да спести вашата фирма?"
-      text="Запазете безплатна 30-минутна среща с инженерния екип на Weberest. Без обвързване и под пълен NDA."
+      title="Кой процес бави най-много екипа ви?"
+      text="Разкажете ни за него на безплатна 30-минутна среща. Ще обсъдим какво можем да измерим и откъде да започнем."
       href="/zapitanie/"
       label="Заявете среща"
       showPhone={true}
@@ -1056,9 +1022,9 @@ const faqItems = [
 
       const captions = {
         before:
-          '<strong>Сега:</strong> Екипът губи часове в ръчно копиране между Excel, ERP, имейли и Viber.',
+          'Екипът преписва заявката от имейла в таблица и в складовата програма.',
         after:
-          '<strong>След нас:</strong> Всичко е свързано — въвежда се веднъж, AI помага с документите, а вие виждате цифрите на живо.',
+          'Служителят проверява заявката веднъж. Складът и офисът виждат същите данни.',
       };
 
       archButtons.forEach((btn) => {
@@ -1072,7 +1038,7 @@ const faqItems = [
             b.setAttribute('aria-selected', String(active));
           });
           if (archCaption && captions[mode]) {
-            archCaption.innerHTML = captions[mode];
+            archCaption.textContent = captions[mode];
           }
         });
       });
@@ -1082,6 +1048,8 @@ const faqItems = [
       const hoursEl = document.getElementById('calc-hours');
       const rateEl = document.getElementById('calc-rate');
 
+      const shareEl = document.getElementById('calc-share');
+      const shareOut = document.getElementById('calc-share-out');
       const peopleOut = document.getElementById('calc-people-out');
       const hoursOut = document.getElementById('calc-hours-out');
       const rateOut = document.getElementById('calc-rate-out');
@@ -1097,24 +1065,26 @@ const faqItems = [
       }
 
       function updateCalc() {
-        if (!peopleEl || !hoursEl || !rateEl) return;
+        if (!peopleEl || !hoursEl || !rateEl || !shareEl) return;
         const people = Number(peopleEl.value);
         const hours = Number(hoursEl.value);
         const rate = Number(rateEl.value);
 
         const annualHours = people * hours * 240;
         const annualLoss = annualHours * rate;
-        const annualSave = annualLoss * 0.6;
+        const freedHours = annualHours * Number(shareEl.value) / 100;
+        const annualSave = freedHours * rate;
+        if (shareOut) shareOut.textContent = shareEl.value + '%';
 
-        if (peopleOut) peopleOut.textContent = `${people} души`;
-        if (hoursOut) hoursOut.textContent = `${hours} ч / ден`;
+        if (peopleOut) peopleOut.textContent = people === 1 ? '1 човек' : `${people} души`;
+        if (hoursOut) hoursOut.textContent = `${hours.toLocaleString('bg-BG')} ч / ден`;
         if (rateOut) rateOut.textContent = `${rate} EUR / ч`;
-        if (annualHoursEl) annualHoursEl.textContent = `${fmt(annualHours)} ч`;
+        if (annualHoursEl) annualHoursEl.textContent = `${fmt(freedHours)} ч`;
         if (annualLossEl) annualLossEl.textContent = `${fmt(annualLoss)} EUR`;
         if (annualSaveEl) annualSaveEl.textContent = `${fmt(annualSave)} EUR`;
       }
 
-      [peopleEl, hoursEl, rateEl].forEach((el) => {
+      [peopleEl, hoursEl, rateEl, shareEl].forEach((el) => {
         if (el) el.addEventListener('input', updateCalc);
       });
       updateCalc();
