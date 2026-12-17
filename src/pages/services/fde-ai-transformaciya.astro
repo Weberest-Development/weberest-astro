@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import VerticalVideoPlayer from '@components/media/VerticalVideoPlayer.astro';
 import FaqAccordion from '@components/sections/FaqAccordion.astro';
 import CtaBanner from '@components/sections/CtaBanner.astro';
 import { siteConfig } from '@config/site';
@@ -7,6 +8,7 @@ import { buildBreadcrumbs } from '@utils/breadcrumbs';
 import {
   buildWebPageSchema,
   buildServiceSchema,
+  buildVideoObjectSchema,
   buildFaqSchema,
   mergeJsonLd,
 } from '@utils/seo';
@@ -19,6 +21,18 @@ const breadcrumbs = buildBreadcrumbs(
   { name: 'Услуги', url: '/services/' },
   { name: 'Бизнес анализ и оптимизация на процеси с AI', url: pagePath },
 );
+
+const promoVideo = {
+  src: 'videos/weberest-promo-fde-9x16.mp4',
+  poster: 'images/fde-promo-poster.jpg',
+  title: 'Бизнес анализ и оптимизация на процеси с AI — видео представяне от Weberest',
+  description:
+    'Как откриваме къде фабриките и бизнесите губят време и пари — анализ на място за 2–5 дни, оценка на загубите, план и работещ AI прототип за 2–4 седмици.',
+  duration: '0:54',
+  durationIso: 'PT54S',
+  uploadDate: '2026-12-17',
+  caption: 'Кратко видео представяне на услугата (0:54)',
+};
 
 const faqItems = [
   {
@@ -68,6 +82,14 @@ const faqItems = [
   jsonLd={mergeJsonLd(
     buildWebPageSchema(pageTitle, pageDescription, pageUrl),
     buildServiceSchema('Бизнес анализ и оптимизация на процеси с AI', pageDescription, pageUrl),
+    buildVideoObjectSchema({
+      name: promoVideo.title,
+      description: promoVideo.description,
+      contentUrl: promoVideo.src,
+      thumbnailUrl: promoVideo.poster,
+      uploadDate: promoVideo.uploadDate,
+      duration: promoVideo.durationIso,
+    }),
     buildFaqSchema(faqItems),
   )}
   breadcrumbs={breadcrumbs}
@@ -92,54 +114,70 @@ const faqItems = [
       </div>
 
       <div class="fde-hero__inner">
-        <div class="fde-hero__badge" data-reveal="left">
-          <span class="fde-hero__pulse" aria-hidden="true"></span>
-          <span>Бизнес анализ и оптимизация на процеси с AI</span>
-        </div>
+        <div class="fde-hero__split">
+          <div class="fde-hero__copy">
+            <div class="fde-hero__badge" data-reveal="left">
+              <span class="fde-hero__pulse" aria-hidden="true"></span>
+              <span>Бизнес анализ и оптимизация на процеси с AI</span>
+            </div>
 
-        <h1 class="fde-hero__title" data-reveal="left" data-reveal-delay="1">
-          Откриваме къде губите <span>време и пари</span> и как да намалите загубите.
-        </h1>
+            <h1 class="fde-hero__title" data-reveal="left" data-reveal-delay="1">
+              Откриваме къде губите <span>време и пари</span> и как да намалите загубите.
+            </h1>
 
-        <p class="fde-hero__lead" data-reveal="left" data-reveal-delay="2">
-          Идваме във вашето предприятие, разговаряме с екипа и проследяваме работата от цеха до офиса.
-          Изчисляваме цената на забавянията и предлагаме конкретни промени. Когато има полза, свързваме програмите ви и автоматизираме задачи с изкуствен интелект (AI).
-        </p>
+            <p class="fde-hero__lead" data-reveal="left" data-reveal-delay="2">
+              Идваме във вашето предприятие, разговаряме с екипа и проследяваме работата от цеха до офиса.
+              Изчисляваме цената на забавянията и предлагаме конкретни промени. Когато има полза, свързваме програмите ви и автоматизираме задачи с изкуствен интелект (AI).
+            </p>
 
-        <div class="fde-hero__pills" data-reveal="left" data-reveal-delay="2">
-          <span class="fde-hero__pill">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            Анализ на място
-          </span>
-          <span class="fde-hero__pill">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
-              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-            </svg>
-            План и бюджет
-          </span>
-          <span class="fde-hero__pill">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-            </svg>
-            Работещ прототип
-          </span>
-        </div>
+            <div class="fde-hero__pills" data-reveal="left" data-reveal-delay="2">
+              <span class="fde-hero__pill">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                Анализ на място
+              </span>
+              <span class="fde-hero__pill">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+                План и бюджет
+              </span>
+              <span class="fde-hero__pill">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                Работещ прототип
+              </span>
+            </div>
 
-        <div class="fde-hero__actions" data-reveal="left" data-reveal-delay="3">
-          <a href="/bg/zapitanie/" class="btn btn--primary btn--glow">Безплатна 30-мин. среща</a>
-          <a href="#fde-onsite" class="btn btn--secondary">Вижте как работим</a>
-          <a href={`tel:${siteConfig.phoneTel}`} class="btn btn--secondary">
-            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor">
-              <path
-                d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.47a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.18 2.2z"
-              />
-            </svg>
-            <span>{siteConfig.phone}</span>
-          </a>
+            <div class="fde-hero__actions" data-reveal="left" data-reveal-delay="3">
+              <a href="/bg/zapitanie/" class="btn btn--primary btn--glow">Безплатна 30-мин. среща</a>
+              <a href="#fde-onsite" class="btn btn--secondary">Вижте как работим</a>
+              <a href={`tel:${siteConfig.phoneTel}`} class="btn btn--secondary">
+                <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor">
+                  <path
+                    d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.47a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.18 2.2z"
+                  />
+                </svg>
+                <span>{siteConfig.phone}</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="fde-hero__media" data-reveal="right" data-reveal-delay="2">
+            <VerticalVideoPlayer
+              src={promoVideo.src}
+              poster={promoVideo.poster}
+              title={promoVideo.title}
+              duration={promoVideo.duration}
+              caption={promoVideo.caption}
+              hoverPlay
+              class="fde-hero__player"
+            />
+          </div>
         </div>
 
         <div class="fde-hero__metrics" data-reveal="scale" data-reveal-delay="3">
