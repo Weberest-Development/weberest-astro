@@ -27,6 +27,12 @@ function set(
 
 /** Снимки по категория (fallback) */
 export const serviceImagesById: Record<ServiceIcon | 'ai' | 'automation', ServiceImages> = {
+  process: set(
+    'fde/fde-hero.jpg',
+    'fde/fde-onsite-audit.jpg',
+    ['fde/fde-onsite-audit.jpg', 'fde/fde-command-center.jpg', 'integration-api.jpg'],
+    'Бизнес анализ и оптимизация на процеси с AI',
+  ),
   video: set(
     'ai-hero.jpg',
     'digital-marketing.jpg',

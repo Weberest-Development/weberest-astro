@@ -11,7 +11,7 @@ import { servicesPageNew } from '@config/services-page';
       <p class="section-lead">{servicesPageNew.intro}</p>
     </div>
 
-    <div class:list={['services-highlight-grid', servicesPageNew.items.length >= 3 && 'services-highlight-grid--three']}>
+    <div class:list={['services-highlight-grid', servicesPageNew.items.length === 3 && 'services-highlight-grid--three']}>
       {
         servicesPageNew.items.map((service, index) => (
           <article

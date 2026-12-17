@@ -17,6 +17,7 @@ const RESERVED_PAGE_SLUGS = new Set([
 const STATIC_PATHS = [
   '/',
   '/blog/',
+  '/services/fde-ai-transformaciya/',
   '/sitemap/',
   '/website-klienti/',
   '/zapitanie/',

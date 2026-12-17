@@ -59,7 +59,7 @@ export const siteConfig = {
       { label: 'Контакти', href: '/it-konsultacia/' },
       { label: 'Политика за бисквитки', href: '/cookies-policy/' },
     ],
-    services: servicesNavFlat.slice(0, 9),
+    services: servicesNavFlat.slice(0, 10),
     info: [
       { label: 'Процес на работа', href: '/web-design-etapi/' },
       { label: 'Предимства', href: '/predimstva/' },

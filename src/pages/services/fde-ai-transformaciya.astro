@@ -3,9 +3,22 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import FaqAccordion from '@components/sections/FaqAccordion.astro';
 import CtaBanner from '@components/sections/CtaBanner.astro';
 import { siteConfig } from '@config/site';
+import { buildBreadcrumbs } from '@utils/breadcrumbs';
+import {
+  buildWebPageSchema,
+  buildServiceSchema,
+  buildFaqSchema,
+  mergeJsonLd,
+} from '@utils/seo';
 
 const pageTitle = 'Бизнес анализ и оптимизация на процеси с AI | Weberest';
 const pageDescription = 'Анализираме работата на място в цеха, склада и офиса. Получавате карта на процесите, оценка на разходите, план за подобрения и работещ прототип.';
+const pagePath = '/services/fde-ai-transformaciya/';
+const pageUrl = `https://www.weberest.com/bg${pagePath}`;
+const breadcrumbs = buildBreadcrumbs(
+  { name: 'Услуги', url: '/services/' },
+  { name: 'Бизнес анализ и оптимизация на процеси с AI', url: pagePath },
+);
 
 const faqItems = [
   {
@@ -50,9 +63,14 @@ const faqItems = [
 <BaseLayout
   title={pageTitle}
   description={pageDescription}
-  canonical="/services/fde-ai-transformaciya/"
+  canonical={pagePath}
   ogImage="/images/services/fde/fde-hero.jpg"
-  noindex={true}
+  jsonLd={mergeJsonLd(
+    buildWebPageSchema(pageTitle, pageDescription, pageUrl),
+    buildServiceSchema('Бизнес анализ и оптимизация на процеси с AI', pageDescription, pageUrl),
+    buildFaqSchema(faqItems),
+  )}
+  breadcrumbs={breadcrumbs}
   showFloatingQuote={false}
 >
   <article class="fde-page">

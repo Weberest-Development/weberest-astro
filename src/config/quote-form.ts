@@ -21,7 +21,7 @@ export const quoteFormServices = [
     id: 'other',
     phpField: 'other',
     title: 'Други Услуги',
-    desc: 'Хостинг, поддръжка, мобилни решения и още.',
+    desc: 'Бизнес анализ и AI процеси, автоматизации, софтуер, хостинг и др.',
   },
 ] as const;
 

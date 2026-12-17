@@ -355,10 +355,10 @@ export const serviceDetails: ServiceDetail[] = [
       },
     ],
     relatedLinks: [
+      { label: 'Бизнес анализ и процеси с AI', href: '/services/fde-ai-transformaciya/' },
       { label: 'SEO тенденции 2026: Кратки AI видеа', href: '/seo-tendencii-kratki-ai-videa-za-biznesa/' },
       { label: 'AI решения за бизнеса', href: '/services/ai/' },
       { label: 'Дигитален маркетинг', href: '/services/marketing/' },
-      { label: 'Изработка на уебсайтове', href: '/services/websites/' },
     ],
     finalCta: {
       title: 'Стартирайте с AI кратки видеа за вашия бизнес',
@@ -452,10 +452,10 @@ export const serviceDetails: ServiceDetail[] = [
       },
     ],
     relatedLinks: [
+      { label: 'Бизнес анализ и процеси с AI', href: '/services/fde-ai-transformaciya/' },
       { label: 'AI кратки видеа за бизнеса', href: '/services/ai-videos/' },
       { label: 'Интеграции и автоматизация', href: '/services/automation/' },
       { label: 'Бизнес софтуер', href: '/services/software/' },
-      { label: 'IT консултация', href: '/it-konsultacia/' },
     ],
   },
   {
@@ -548,6 +548,7 @@ export const serviceDetails: ServiceDetail[] = [
       },
     ],
     relatedLinks: [
+      { label: 'Бизнес анализ и процеси с AI', href: '/services/fde-ai-transformaciya/' },
       { label: 'AI решения за бизнеса', href: '/services/ai/' },
       { label: 'E-commerce решения', href: '/services/ecommerce/' },
       { label: 'Бизнес софтуер', href: '/services/software/' },
@@ -824,6 +825,7 @@ export const serviceDetails: ServiceDetail[] = [
       },
     ],
     relatedLinks: [
+      { label: 'Бизнес анализ и процеси с AI', href: '/services/fde-ai-transformaciya/' },
       { label: 'Уеб и мобилни разработки', href: '/web-mobile-development/' },
       { label: 'Android приложения', href: '/razrabotka-prilojeniq-android/' },
       { label: 'Интеграции и автоматизация', href: '/services/automation/' },

@@ -62,13 +62,13 @@ const secondaryNewServices = homeServicesNew.items.filter((service) => service.i
       </div>
     </article>
 
-    <div class="services-highlight-grid">
+    <div class:list={['services-highlight-grid', secondaryNewServices.length === 3 && 'services-highlight-grid--three']}>
       {
         secondaryNewServices.map((service, index) => (
           <article
             class="service-highlight-card"
-            data-reveal={index === 0 ? 'left' : 'right'}
-            data-reveal-delay={String(index + 1)}
+            data-reveal={index % 2 === 0 ? 'left' : 'right'}
+            data-reveal-delay={String((index % 3) + 1)}
           >
             {service.isNew && <span class="service-badge-new">НОВО</span>}
             <ServicesIcon icon={service.icon} />
