@@ -60,3 +60,21 @@
   font-weight: 700;
   text-decoration: none;
 }
+
+.site-footer__logo-link {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 0.9rem;
+  text-decoration: none;
+}
+
+.site-footer__logo-img {
+  display: block;
+  height: 2.5rem;
+  width: auto;
+  max-width: min(72vw, 13.5rem);
+}
+
+[data-theme='dark'] .site-footer__logo-img {
+  filter: brightness(0) invert(1);
+}

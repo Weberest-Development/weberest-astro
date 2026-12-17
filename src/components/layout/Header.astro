@@ -3,6 +3,7 @@ import { siteConfig } from '@config/site';
 import { servicesNavGroups } from '@config/services-nav';
 import ThemeToggle from '@components/ui/ThemeToggle.astro';
 import PhoneLink from '@components/ui/PhoneLink.astro';
+import BrandAiBadge from '@components/ui/BrandAiBadge.astro';
 
 const currentPath = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/bg';
 
@@ -15,7 +16,7 @@ function isActive(href: string) {
 
 <header class="site-header">
   <div class="site-header__inner">
-    <a href="/bg/" class="site-header__brand" aria-label="Weberest начало">
+    <a href="/bg/" class="site-header__brand" aria-label="Weberest AI начало">
       <img
         src="/bg/images/logo/weberest.svg"
         alt="Weberest"
@@ -24,6 +25,7 @@ function isActive(href: string) {
         height="66"
         decoding="async"
       />
+      <BrandAiBadge size="header" />
     </a>
 
     <nav class="site-nav" aria-label="Основна навигация">

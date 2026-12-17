@@ -28,7 +28,7 @@
 .site-header__brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0;
   text-decoration: none;
   font-weight: 900;
   font-size: 1.2rem;
@@ -311,4 +311,72 @@
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--color-text-muted);
+}
+
+.site-header__brand:hover .brand-ai-badge,
+.site-footer__logo-link:hover .brand-ai-badge {
+  transform: scale(1.05);
+}
+
+.brand-ai-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  align-self: flex-start;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #a779cb, #300290);
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  box-shadow: 0 3px 12px rgba(142, 99, 171, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+}
+
+[data-theme='light'] .brand-ai-badge {
+  background: var(--gradient-brand);
+  box-shadow: 0 3px 10px rgba(48, 2, 144, 0.28);
+}
+
+.brand-ai-badge--header {
+  padding: 0.2rem 0.46rem 0.2rem 0.4rem;
+  font-size: clamp(0.58rem, 1.35vw, 0.78rem);
+  margin-left: clamp(0.25rem, 0.5vw, 0.38rem);
+  margin-top: 0.08rem;
+
+  .brand-ai-badge__spark {
+    width: clamp(0.58rem, 1.35vw, 0.78rem);
+    height: clamp(0.58rem, 1.35vw, 0.78rem);
+  }
+
+  @include respond(md) {
+    padding: 0.22rem 0.52rem 0.22rem 0.44rem;
+    font-size: clamp(0.68rem, 1.1vw, 0.82rem);
+
+    .brand-ai-badge__spark {
+      width: clamp(0.68rem, 1.1vw, 0.82rem);
+      height: clamp(0.68rem, 1.1vw, 0.82rem);
+    }
+  }
+}
+
+.brand-ai-badge--footer {
+  padding: 0.18rem 0.44rem 0.18rem 0.36rem;
+  font-size: 0.62rem;
+  margin-left: 0.28rem;
+  margin-top: 0.06rem;
+
+  .brand-ai-badge__spark {
+    width: 0.62rem;
+    height: 0.62rem;
+  }
+}
+
+.brand-ai-badge__spark {
+  flex-shrink: 0;
+  color: currentColor;
+  pointer-events: none;
 }

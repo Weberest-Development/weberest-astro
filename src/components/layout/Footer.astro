@@ -1,6 +1,7 @@
 ---
 import { siteConfig } from '@config/site';
 import SocialLinks from '@components/ui/SocialLinks.astro';
+import BrandAiBadge from '@components/ui/BrandAiBadge.astro';
 
 const year = new Date().getFullYear();
 ---
@@ -9,7 +10,10 @@ const year = new Date().getFullYear();
   <div class="site-footer__inner">
     <div class="site-footer__grid">
       <div class="site-footer__brand">
-        <h2 class="site-footer__title">{siteConfig.name}</h2>
+        <a href="/bg/" class="site-footer__logo-link" aria-label="Weberest AI начало">
+          <img src="/bg/images/logo/weberest.svg" alt="Weberest" class="site-footer__logo-img" width="210" height="50" decoding="async" loading="lazy" />
+          <BrandAiBadge size="footer" />
+        </a>
         <p>{siteConfig.tagline}. Професионален уеб дизайн, онлайн магазини и интернет маркетинг от Русе.</p>
         <p>
           <a href={`tel:${siteConfig.phoneTel}`} class="site-footer__phone">{siteConfig.phone}</a>
