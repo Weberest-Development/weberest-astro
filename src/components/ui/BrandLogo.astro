@@ -1,0 +1,47 @@
+---
+interface Props {
+  variant?: 'header' | 'footer';
+}
+
+const { variant = 'header' } = Astro.props;
+const gradId = `wbAiGrad-${variant}`;
+---
+
+<svg
+  class={`brand-logo brand-logo--${variant}`}
+  viewBox="0 0 600 152"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="Weberest AI - Digital Solutions | 2009"
+>
+  <defs>
+    <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" class="brand-logo__grad-start" />
+      <stop offset="100%" class="brand-logo__grad-end" />
+    </linearGradient>
+  </defs>
+  <image
+    class="brand-logo__base"
+    href="/bg/images/logo/weberest-2009.png"
+    x="0"
+    y="0"
+    width="600"
+    height="152"
+  />
+  <g class="brand-logo__pill">
+    <rect x="166" y="95" width="84" height="34" rx="17" fill={`url(#${gradId})`} />
+    <path
+      d="M189 102.5C189.7 107.6 193.4 111.3 198.5 112C193.4 112.7 189.7 116.4 189 121.5C188.3 116.4 184.6 112.7 179.5 112C184.6 111.3 188.3 107.6 189 102.5Z"
+      fill="#ffffff"
+    />
+    <text
+      x="204"
+      y="120.5"
+      fill="#ffffff"
+      font-family="'Sofia Sans', system-ui, -apple-system, sans-serif"
+      font-size="24"
+      font-weight="800"
+      letter-spacing="1.2"
+    >AI</text>
+  </g>
+</svg>
